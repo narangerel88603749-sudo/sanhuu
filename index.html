@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#5b3fd1">
+<meta name="theme-color" content="#6a4cff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -33,6 +33,20 @@ button.link{background:none;color:var(--mut);padding:6px 8px;min-height:36px;fon
 </style>
 </head>
 <body>
+<style>
+:root{--grad:linear-gradient(140deg,#6a4cff 0%,#b45cf6 55%,#ff8fb1 100%)}
+#splash{position:fixed;inset:0;z-index:60;background:var(--grad);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;transition:opacity .45s,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash::before,#lock::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:rgb(255 255 255/.12);top:-160px;right:-140px}
+#splash::after,#lock::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;background:rgb(255 255 255/.09);bottom:-120px;left:-120px}
+.logo{width:96px;height:96px;filter:drop-shadow(0 14px 30px rgb(40 10 110/.35));animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.logo svg{width:100%;height:100%}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#splash h1{font-size:26px;text-align:center;line-height:1.15;animation:rise .6s .15s both}
+#splash p{margin:0;opacity:.85;font-size:15px;animation:rise .6s .25s both}
+@keyframes rise{from{transform:translateY(12px);opacity:0}}
+</style>
+<div id="splash"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4cff"/><stop offset=".55" stop-color="#b45cf6"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><clipPath id="clgA"><rect width="100" height="100" rx="24"/></clipPath><g clip-path="url(#clgA)"><rect width="100" height="100" fill="url(#lgA)"/><circle cx="86" cy="6" r="38" fill="#fff" opacity=".13"/></g><path d="M50 21 L79 45 V76 H21 V45 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><text x="50" y="71" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="30" fill="#8a4ff3">₮</text></svg></div><h1>Манай гэр бүлийн<br>Санхүү</h1><p>Мөнгөө ухаалгаар удирдъя</p></div>
 <style>
 #bgl{position:fixed;inset:0;z-index:-1;background:var(--bg) center/cover no-repeat}
 #bgl::after{content:"";position:absolute;inset:0;background:light-dark(transparent,rgb(16 12 28/.74))}
@@ -95,6 +109,7 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
 .seg button{background:transparent;color:var(--mut);min-height:42px;border-radius:11px}
 .seg button.on[data-k=out]{background:var(--out);color:#fff}
 .seg button.on[data-k=in]{background:var(--in);color:#fff}
+.seg button.on[data-d]{background:var(--pr);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tools{display:flex;gap:8px;margin-bottom:12px}
 .tools input{flex:1;background:var(--card)}
@@ -127,6 +142,77 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
   <select id="fk" aria-label="Шүүлтүүр"><option value="">Бүгд</option><option value="out">Зарлага</option><option value="in">Орлого</option></select>
  </div>
  <div class="card" style="padding:4px 16px"><div class="list" id="txList"></div></div>
+</section>
+
+<style>
+.sub{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--card);border-radius:14px;padding:4px;margin-bottom:14px;box-shadow:var(--sh)}
+.sub.on{display:grid}
+.sub a{text-align:center;padding:10px 2px;border-radius:11px;color:var(--mut);text-decoration:none;font-weight:700;font-size:13px;line-height:1.2}
+.sub a.on{background:var(--pr);color:#fff}
+.st{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--prs);color:var(--pr)}
+.st.ok{background:color-mix(in srgb,var(--in) 15%,var(--card));color:var(--in)}
+.st.late{background:color-mix(in srgb,var(--out) 14%,var(--card));color:var(--out)}
+.st.soon{background:var(--warn);color:var(--warnk)}
+.row2{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row2 input{flex:1 1 110px;width:auto;min-height:40px}
+.row2 button{min-height:40px}
+</style>
+<div class="sub" id="sub"><a href="#tusuv" data-s="tusuv">Төсөв</a><a href="#togtmol" data-s="togtmol">Тогтмол төлбөр</a><a href="#orzeel" data-s="orzeel">Өр, зээл</a><a href="#tohirgoo" data-s="tohirgoo">Тохиргоо</a></div>
+
+<section data-p="togtmol">
+ <div class="card soft" id="recSum"></div>
+ <div id="recList"></div>
+ <div class="card"><h2>Тогтмол төлбөр нэмэх</h2>
+  <form id="recForm">
+   <label>Нэр<input id="recName" type="text" maxlength="40" placeholder="ж: Байрны түрээс" required></label>
+   <div class="two">
+    <label>Дүн ₮<input id="recAmt" type="number" inputmode="numeric" min="1" step="1" required></label>
+    <label>Сар бүрийн хэдний өдөр<input id="recDay" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="1–31" required></label>
+   </div>
+   <label>Ангилал<select id="recCat"></select></label>
+   <button type="submit">Нэмэх</button>
+  </form>
+  <p class="note">Төлөх өдөр нь 3 хоногийн дотор ирэхэд дээд талд анхааруулга гарна. "Төлсөн" дарахад зарлагад өөрөө бүртгэгдэнэ.</p>
+ </div>
+</section>
+
+<section data-p="orzeel">
+ <div class="card soft" id="debtSum"></div>
+ <div id="debtList"></div>
+ <div class="card"><h2>Өр, зээл нэмэх</h2>
+  <form id="debtForm">
+   <div class="seg" role="group" aria-label="Төрөл"><button type="button" data-d="gave" class="on">Би зээлдүүлсэн</button><button type="button" data-d="took">Би зээлсэн</button></div>
+   <label>Хэн<input id="debtWho" type="text" maxlength="40" placeholder="ж: Бат ах" required></label>
+   <div class="two">
+    <label>Дүн ₮<input id="debtAmt" type="number" inputmode="numeric" min="1" step="1" required></label>
+    <label>Буцаах хугацаа<input id="debtDue" type="date"></label>
+   </div>
+   <label>Тайлбар<input id="debtNote" type="text" maxlength="60" placeholder="заавал биш"></label>
+   <button type="submit">Нэмэх</button>
+  </form>
+ </div>
+</section>
+
+<section data-p="tohirgoo">
+ <div class="card"><h2>🔒 Аппын түгжээ</h2>
+  <p id="lockState" style="margin:0 0 12px"></p>
+  <div id="pinSet" hidden>
+   <form id="pinForm">
+    <div class="two">
+     <label>Шинэ код (4 оронтой)<input id="pin1" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off"></label>
+     <label>Дахин бичих<input id="pin2" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off"></label>
+    </div>
+    <button type="submit">Код хадгалах</button>
+   </form>
+  </div>
+  <div class="row2">
+   <button type="button" id="pinNew">Код тавих</button>
+   <button type="button" class="ghost" id="pinOff" hidden>Кодыг арилгах</button>
+   <button type="button" class="ghost" id="bioBtn" hidden>Face ID асаах</button>
+  </div>
+  <p class="note">Код тавьсны дараа аппыг нээх бүрт, мөн 1 минутаас удаан өөр апп руу шилжээд буцаж ороход код асууна. Face ID нь утсанд суулгасан апп дээр л ажиллана.</p>
+ </div>
+ <div class="card"><h2>🎨 Арын зураг</h2><button type="button" class="ghost" id="bgBtn2" style="width:100%">Арын зураг солих</button></div>
 </section>
 
 <section data-p="tusuv">
@@ -225,10 +311,10 @@ nav a.on{color:var(--pr)}
 <button id="fab" type="button" aria-label="Гүйлгээ нэмэх">+</button>
 <nav><div class="in">
  <a href="#guilgee" data-t="guilgee"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Гүйлгээ</a>
- <a href="#tusuv" data-t="tusuv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>Төсөв</a>
  <a href="#tailan" data-t="tailan"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Тайлан</a>
- <a href="#hurimtlal" data-t="hurimtlal"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Хуримтлал</a>
  <a href="#jagsaalt" data-t="jagsaalt"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Авах зүйлс</a>
+ <a href="#hurimtlal" data-t="hurimtlal"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Хуримтлал</a>
+ <a href="#tusuv" data-t="busad"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>Бусад</a>
 </div></nav>
 
 <style>
@@ -277,9 +363,35 @@ nav a.on{color:var(--pr)}
   <label class="upl">Утаснаасаа зураг сонгох<input type="file" id="bgFile" accept="image/*"></label>
  </div>
 </div>
+<style>
+#lock{position:fixed;inset:0;z-index:50;background:var(--grad);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;overflow:hidden}
+#lock>*{position:relative;z-index:1}
+#lock.on{display:flex}
+#lock .logo{width:72px;height:72px}
+#lock h2{font-size:22px;text-align:center}
+#lock .hint{opacity:.85;font-size:15px;margin-top:-6px}
+.dots{display:flex;gap:18px;margin:6px 0}.dots i{width:14px;height:14px;border-radius:50%;background:rgb(255 255 255/.35);transition:background .15s,transform .15s}.dots i.f{background:#fff;transform:scale(1.15)}
+.dots.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.kpad{display:grid;grid-template-columns:repeat(3,76px);gap:16px 22px}
+.kpad button{width:76px;height:76px;border-radius:50%;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:28px;font-weight:600;padding:0;transition:background .12s,transform .12s}
+.kpad button:active{background:rgb(255 255 255/.34);transform:scale(.94)}
+.kpad button.t{background:none;border:0;font-size:15px;font-weight:700}
+#lockMsg{min-height:20px;font-size:14px;opacity:.95;font-weight:600}
+#lockForgot{background:none;color:#fff;opacity:.8;font-size:13px;min-height:36px;text-decoration:underline}
+</style>
+<div id="lock" role="dialog" aria-modal="true" aria-label="Код оруулах">
+ <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4cff"/><stop offset=".55" stop-color="#b45cf6"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><clipPath id="clgB"><rect width="100" height="100" rx="24"/></clipPath><g clip-path="url(#clgB)"><rect width="100" height="100" fill="url(#lgB)"/><circle cx="86" cy="6" r="38" fill="#fff" opacity=".13"/></g><path d="M50 21 L79 45 V76 H21 V45 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><text x="50" y="71" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="30" fill="#8a4ff3">₮</text></svg></div>
+ <h2>Манай гэр бүлийн Санхүү</h2>
+ <div class="hint">Кодоо оруулна уу</div>
+ <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+ <div id="lockMsg"></div>
+ <div class="kpad" id="kp"></div>
+ <button type="button" id="lockForgot">Кодоо мартсан</button>
+</div>
 <div id="toast" role="status"><span id="toastT"></span><button type="button" class="sm" id="undo">Буцаах</button></div>
 
 <script>
+window.IS_PWA=true;
 {
 const $=i=>document.getElementById(i);
 const OUT=['Хоол хүнс','Унаа','Байр, түрээс','Утас, интернэт','Сургалт','Хувцас','Эрүүл мэнд','Зугаа цэнгэл','Гэр ахуй','Хуримтлал','Бусад'];
@@ -318,9 +430,13 @@ $('budCat').innerHTML=opts(OUT.filter(c=>c!=='Хуримтлал'));
 document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
 
 // tabs
+const GRP=['tusuv','togtmol','orzeel','tohirgoo'];
 function tab(){const t=(location.hash||'#guilgee').slice(1);const ok=[...document.querySelectorAll('section[data-p]')].some(s=>s.dataset.p===t)?t:'guilgee';
  document.querySelectorAll('section[data-p]').forEach(s=>s.classList.toggle('on',s.dataset.p===ok));
- document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok||(a.dataset.t==='busad'&&GRP.includes(ok))));
+ $('sub').classList.toggle('on',GRP.includes(ok));
+ document.querySelectorAll('#sub a').forEach(a=>a.classList.toggle('on',a.dataset.s===ok));
+ if(GRP.includes(ok))document.querySelector('nav a[data-t=busad]').setAttribute('href','#'+ok);
  $('fab').hidden=ok!=='guilgee';scrollTo(0,0)}
 addEventListener('hashchange',tab);tab();
 
@@ -410,7 +526,7 @@ function render(){
 
  const al=buds.map(b=>({b,s:sp[b.cat]||0,p:(sp[b.cat]||0)/b.amt})).filter(x=>x.p>=.8).sort((a,b)=>b.p-a.p);
  $('alerts').innerHTML=al.map(x=>x.p>=1?`<p class="over">⚠ ${esc(x.b.cat)}: төсөв ${fm(x.s-x.b.amt)}-ээр хэтэрлээ</p>`
-  :`<p class="near">${esc(x.b.cat)}: төсвийн ${Math.round(x.p*100)}% зарцуулсан, ${fm(x.b.amt-x.s)} үлдлээ</p>`).join('')+(bal<0&&tx.length?`<p class="over">⚠ Зарлага орлогоосоо ${fm(-bal)}-ээр их байна</p>`:'');
+  :`<p class="near">${esc(x.b.cat)}: төсвийн ${Math.round(x.p*100)}% зарцуулсан, ${fm(x.b.amt-x.s)} үлдлээ</p>`).join('')+(bal<0&&tx.length?`<p class="over">⚠ Зарлага орлогоосоо ${fm(-bal)}-ээр их байна</p>`:'')+extraAlerts();
 
  // tx list grouped by date
  const q=$('q').value.trim().toLowerCase(),fk=$('fk').value;
@@ -467,6 +583,7 @@ function render(){
 
  // shopping
  shopSum();shopList();
+ recRender();debtRender();
 }
 
 loadLocal();render();
@@ -520,9 +637,105 @@ $('bgFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f
   applyBg();toast('Арын зураг солигдлоо')}catch(err){toast('Зургийг уншиж чадсангүй')}};
 applyBg();
 
+
+// ---------- Тогтмол төлбөр ----------
+$('recCat').innerHTML=opts(OUT.filter(c=>c!=='Хуримтлал'));
+$('recForm').onsubmit=e=>{e.preventDefault();const name=$('recName').value.trim(),amt=+$('recAmt').value,day=Math.min(31,Math.max(1,Math.round(+$('recDay').value)||1));
+ if(!name||!(amt>0))return;put({id:uid(),k:'rec',name,amt,cat:$('recCat').value,day,ts:Date.now()});
+ $('recName').value='';$('recAmt').value='';$('recDay').value='';toast('Тогтмол төлбөр нэмэгдлээ')};
+function recInfo(r){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),dim=new Date(y,m+1,0).getDate(),d=Math.min(r.day,dim),key=y+'-'+pad(m+1);
+ const paid=all('tx').some(t=>t.recId===r.id&&(t.date||'').slice(0,7)===key);
+ const diff=Math.round((new Date(y,m,d)-new Date(y,m,n.getDate()))/864e5);return {paid,diff,d}}
+function recStatus(i){return i.paid?'<span class="st ok">✓ Төлсөн</span>':i.diff<0?`<span class="st late">${-i.diff} хоног хэтэрсэн</span>`:i.diff===0?'<span class="st soon">Өнөөдөр төлөх</span>':i.diff<=3?`<span class="st soon">${i.diff} хоногийн дараа</span>`:`<span class="st">${i.diff} хоногийн дараа</span>`}
+function recRender(){const rs=all('rec').map(r=>({r,i:recInfo(r)})).sort((a,b)=>(a.i.paid-b.i.paid)||(a.i.diff-b.i.diff));
+ const tot=rs.reduce((s,x)=>s+x.r.amt,0),pd=rs.filter(x=>x.i.paid).reduce((s,x)=>s+x.r.amt,0);
+ $('recSum').innerHTML=rs.length?`<div class="m" style="font-weight:700;color:var(--mut)">Энэ сарын тогтмол төлбөр</div><div class="big">${fm(tot)}</div>
+  <div class="stat"><div><span>Төлсөн</span><b>${fm(pd)}</b></div><div><span>Үлдсэн</span><b>${fm(tot-pd)}</b></div></div>`
+  :'<b>Тогтмол төлбөр алга</b><p class="note">Түрээс, цахилгаан, утас, интернэт, зээлийн төлбөр зэргээ нэмбэл төлөх өдөр нь ойртоход сануулна.</p>';
+ $('recList').innerHTML=rs.map(({r,i})=>`<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start">
+  <div><h2 style="margin:0 0 2px">${esc(r.name)}</h2><div class="m" style="color:var(--mut);font-size:13px">${esc(r.cat)} · сар бүрийн ${r.day}-нд</div></div>
+  <div class="big" style="font-size:20px;color:var(--ink);white-space:nowrap">${fm(r.amt)}</div></div>
+  <div style="margin-top:8px">${recStatus(i)}</div>
+  <div class="row2">${i.paid?'':`<button type="button" data-a="pay" data-id="${esc(r.id)}">Төлсөн</button>`}
+  ${window.IS_PWA?`<button type="button" class="ghost" data-a="cal" data-id="${esc(r.id)}">📅 Календарьт нэмэх</button>`:''}
+  <button type="button" class="link" data-a="del" data-id="${esc(r.id)}">Устгах</button></div></div>`).join('')}
+$('recList').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const r=items.get(b.dataset.id);if(!r)return;
+ if(b.dataset.a==='del')return del(r.id);
+ if(b.dataset.a==='pay'){put({id:uid(),k:'tx',t:'out',amt:r.amt,cat:r.cat,date:today(),note:r.name,recId:r.id,ts:Date.now()});toast(r.name+' — зарлагад бүртгэлээ')}
+ if(b.dataset.a==='cal')calFile(r)};
+function calFile(r){const n=new Date(),dt=d=>d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate()),q=s=>String(s).replace(/[\\,;]/g,m=>'\\'+m);
+ const day=r.day>28?-1:r.day,start=new Date(n.getFullYear(),n.getMonth(),r.day>28?new Date(n.getFullYear(),n.getMonth()+1,0).getDate():r.day);
+ const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sanhuu//MN','BEGIN:VEVENT','UID:'+r.id+'@sanhuu','DTSTAMP:'+dt(n)+'T000000Z','DTSTART;VALUE=DATE:'+dt(start),'RRULE:FREQ=MONTHLY;BYMONTHDAY='+day,
+  'SUMMARY:'+q(r.name+' төлөх ('+fm(r.amt)+')'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+q(r.name+' төлөх өдөр'),'TRIGGER:-PT15H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=(r.name||'tolbor')+'.ics';document.body.appendChild(a);a.click();a.remove();
+  toast('Нээгдсэн цонхноос "Add to Calendar" дарна уу')}catch(e){toast('Календарь нээж чадсангүй')}}
+
+// ---------- Өр, зээл ----------
+let ddir='gave';
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{ddir=b.dataset.d;document.querySelectorAll('[data-d]').forEach(x=>x.classList.toggle('on',x===b))});
+$('debtForm').onsubmit=e=>{e.preventDefault();const who=$('debtWho').value.trim(),amt=+$('debtAmt').value;if(!who||!(amt>0))return;
+ put({id:uid(),k:'debt',dir:ddir,who,amt,paid:0,due:$('debtDue').value||'',note:$('debtNote').value.trim(),date:today(),ts:Date.now()});
+ ['debtWho','debtAmt','debtDue','debtNote'].forEach(i=>$(i).value='');toast('Нэмэгдлээ')};
+function debtRender(){const ds=all('debt').sort((a,b)=>((a.paid>=a.amt)-(b.paid>=b.amt))||((a.due||'9')>(b.due||'9')?1:-1));
+ const rest=d=>Math.max(0,d.amt-(d.paid||0)),gv=ds.filter(d=>d.dir==='gave').reduce((s,d)=>s+rest(d),0),tk=ds.filter(d=>d.dir==='took').reduce((s,d)=>s+rest(d),0);
+ $('debtSum').innerHTML=ds.length?`<div class="stat" style="margin-top:0"><div><span>Надад өгөх ёстой</span><b style="color:var(--in)">${fm(gv)}</b></div><div><span>Би өгөх ёстой</span><b style="color:var(--out)">${fm(tk)}</b></div></div>`
+  :'<b>Өр, зээл алга</b><p class="note">Хэнд хэдийг зээлдүүлсэн, хэнээс зээлснээ бичвэл мартахгүй.</p>';
+ const td=today();
+ $('debtList').innerHTML=ds.map(d=>{const r=rest(d),done=r===0,late=!done&&d.due&&d.due<td,p=(d.paid||0)/d.amt;
+  return `<div class="card" style="${done?'opacity:.6':''}"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start">
+  <div><h2 style="margin:0 0 2px">${esc(d.who)}</h2><div class="m" style="color:var(--mut);font-size:13px">${d.dir==='gave'?'Би зээлдүүлсэн':'Би зээлсэн'} · ${esc(d.date)}${d.note?' · '+esc(d.note):''}</div></div>
+  <div style="text-align:end"><div class="big" style="font-size:20px;color:${d.dir==='gave'?'var(--in)':'var(--out)'};white-space:nowrap">${fm(r)}</div><div class="m" style="font-size:12px;color:var(--mut)">${fm(d.amt)}-аас</div></div></div>
+  <div class="bar" style="margin:10px 0 8px"><i style="width:${Math.min(100,p*100)}%;background:var(--in)"></i></div>
+  ${done?'<span class="st ok">✓ Барагдсан</span>':late?`<span class="st late">⚠ Хугацаа хэтэрсэн (${esc(d.due)})</span>`:d.due?`<span class="st">${esc(d.due)} хүртэл</span>`:''}
+  <div class="row2">${done?'':`<input id="dp-${esc(d.id)}" type="number" inputmode="numeric" min="1" placeholder="Төлсөн дүн ₮" aria-label="Төлсөн дүн"><button type="button" data-a="pay" data-id="${esc(d.id)}">Төлөлт нэмэх</button><button type="button" class="ghost" data-a="all" data-id="${esc(d.id)}">Бүгдийг</button>`}
+  <button type="button" class="link" data-a="del" data-id="${esc(d.id)}">Устгах</button></div></div>`}).join('')}
+$('debtList').onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;const d=items.get(b.dataset.id);if(!d)return;
+ if(b.dataset.a==='del')return del(d.id);
+ const r=Math.max(0,d.amt-(d.paid||0));let v=b.dataset.a==='all'?r:Math.min(r,+$('dp-'+d.id).value||0);
+ if(!(v>0)){$('dp-'+d.id).focus();return}put({...d,paid:(d.paid||0)+v});toast(v>=r?'✓ Бүрэн барагдлаа':fm(v)+' төлөлт нэмэгдлээ')};
+
+function extraAlerts(){let o='';all('rec').forEach(r=>{const i=recInfo(r);if(!i.paid&&i.diff<=3)o+=`<p class="${i.diff<0?'over':'near'}">${i.diff<0?'⚠ ':'🔔 '}${esc(r.name)} (${fm(r.amt)}): ${i.diff<0?(-i.diff)+' хоног хэтэрсэн':i.diff===0?'өнөөдөр төлөх':i.diff+' хоногийн дараа төлөх'}</p>`});
+ const td=today();all('debt').forEach(d=>{if(d.due&&d.due<td&&(d.paid||0)<d.amt)o+=`<p class="over">⚠ ${esc(d.who)}: ${d.dir==='gave'?'зээл буцааж авах':'зээл төлөх'} хугацаа хэтэрсэн</p>`});return o}
+
+// ---------- Түгжээ (код + Face ID) ----------
+const LKK='mini-sanhuu-lock';let lk={};try{lk=JSON.parse(localStorage.getItem(LKK)||'{}')}catch(e){}
+const saveLk=()=>{try{localStorage.setItem(LKK,JSON.stringify(lk))}catch(e){}};
+async function hash(p){const salt=lk.salt||(lk.salt=Math.random().toString(36).slice(2));try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'p'+salt+p}}
+const bioOk=()=>!!(window.IS_PWA&&window.PublicKeyCredential&&navigator.credentials);
+function lockUi(){$('lockState').textContent=lk.h?('Код тавьсан ✓'+(lk.cred?' · Face ID асаалттай ✓':'')):'Код тавиагүй байна.';
+ $('pinNew').textContent=lk.h?'Код солих':'Код тавих';$('pinOff').hidden=!lk.h;$('bioBtn').hidden=!(lk.h&&bioOk());$('bioBtn').textContent=lk.cred?'Face ID унтраах':'Face ID асаах'}
+$('pinNew').onclick=()=>{$('pinSet').hidden=false;$('pin1').focus()};
+$('pinForm').onsubmit=async e=>{e.preventDefault();const a=$('pin1').value,b=$('pin2').value;
+ if(!/^\d{4}$/.test(a)){toast('4 оронтой тоо бичнэ үү');return}if(a!==b){toast('Хоёр код таарахгүй байна');return}
+ lk.salt=Math.random().toString(36).slice(2);lk.h=await hash(a);saveLk();$('pin1').value=$('pin2').value='';$('pinSet').hidden=true;lockUi();toast('Код хадгалагдлаа')};
+$('pinOff').onclick=()=>{lk={};saveLk();lockUi();toast('Код арилгалаа')};
+$('bioBtn').onclick=async()=>{if(lk.cred){delete lk.cred;saveLk();lockUi();return}
+ try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'Санхүү',id:location.hostname},
+  user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'sanhuu',displayName:'Манай гэр бүлийн Санхүү'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],
+  authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required',residentKey:'discouraged'},timeout:60000}});
+  lk.cred=btoa(String.fromCharCode(...new Uint8Array(c.rawId)));saveLk();lockUi();toast('Face ID асаалаа')}catch(e){toast('Face ID асааж чадсангүй')}};
+$('bgBtn2').onclick=()=>$('bgSheet').classList.add('on');
+let entered='',hiddenAt=0;
+$('kp').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('')+
+ `<button type="button" class="t" id="kBio">${bioOk()?'Face ID':''}</button><button type="button" data-n="0">0</button><button type="button" class="t" data-n="x">⌫</button>`;
+function dots(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('f',i<entered.length))}
+function showLock(){if(!lk.h)return;entered='';dots();$('lockMsg').textContent='';$('lock').classList.add('on');if(lk.cred)setTimeout(tryBio,300)}
+async function tryBio(){if(!lk.cred||!bioOk())return;try{const id=Uint8Array.from(atob(lk.cred),c=>c.charCodeAt(0));
+ await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rpId:location.hostname,allowCredentials:[{type:'public-key',id}],userVerification:'required',timeout:60000}});
+ $('lock').classList.remove('on')}catch(e){$('lockMsg').textContent='Кодоо оруулна уу'}}
+$('kp').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='kBio'){tryBio();return}const n=b.dataset.n;if(n==null)return;
+ if(n==='x')entered=entered.slice(0,-1);else if(entered.length<4)entered+=n;dots();
+ if(entered.length===4){if(await hash(entered)===lk.h){$('lock').classList.remove('on');entered=''}else{$('dots').classList.add('bad');$('lockMsg').textContent='Код буруу байна';setTimeout(()=>{$('dots').classList.remove('bad');entered='';dots()},350)}}};
+let forgot=0;$('lockForgot').onclick=()=>{if(++forgot<2){$('lockMsg').textContent='Дахин дарвал БҮХ мэдээлэл устаж, код арилна';return}
+ try{localStorage.removeItem(LK);localStorage.removeItem(LKK)}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(lk.h&&hiddenAt&&Date.now()-hiddenAt>60000)showLock()});
+lockUi();showLock();
+setTimeout(()=>$('splash').classList.add('out'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100);
+
 }
 
 </script>
+
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>

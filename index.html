@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b3fd1">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Санхүү">
+<title>Манай гэр бүлийн Санхүү</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1fb,#100c1c);--card:light-dark(#fff,#1c1630);--ink:light-dark(#1d1730,#f1ecff);--mut:light-dark(#6e6787,#a59cc4);--pr:light-dark(#5b3fd1,#a68cff);--prs:light-dark(#ece6fd,#2b2250);--hero:#4a2fc0;--in:light-dark(#11a36b,#4fd9a0);--out:light-dark(#e2445f,#ff7a90);--warn:light-dark(#fff1d6,#3a2c12);--warnk:light-dark(#8a5a00,#ffd27a);--line:light-dark(#ebe7f5,#2a2342);--sh:0 1px 2px rgb(30 20 70/.06),0 6px 20px rgb(30 20 70/.06)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0}
+.app{max-width:560px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+input,select{min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg);width:100%}
+input:focus,select:focus{border-color:var(--pr);outline:0}
+button{min-height:48px;padding:10px 18px;border:0;border-radius:14px;background:var(--pr);color:#fff;font-weight:700;cursor:pointer}
+button.ghost{background:var(--prs);color:var(--pr)}
+button.sm{min-height:36px;padding:6px 12px;font-size:14px;border-radius:10px}
+button.link{background:none;color:var(--mut);padding:6px 8px;min-height:36px;font-weight:600;font-size:14px}
+:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bgl{position:fixed;inset:0;z-index:-1;background:var(--bg) center/cover no-repeat}
+#bgl::after{content:"";position:absolute;inset:0;background:light-dark(transparent,rgb(16 12 28/.74))}
+#bgl.photo::after{background:light-dark(rgb(255 255 255/.5),rgb(16 12 28/.72))}
+body{background:transparent}
+.card{background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(6px)}
+.card.soft{background:color-mix(in srgb,var(--prs) 88%,transparent)}
+</style>
+<div id="bgl"></div>
+<div class="app">
+
+<style>
+.bar0{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 12px}
+.bar0 h1{font-size:22px}
+.bar0 small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.hb{display:flex;gap:8px;align-items:center}#bgBtn{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:14px}
+.bar0 input{width:auto;min-height:40px;padding:6px 10px;background:var(--card);font-weight:700}
+.hero{background:var(--hero);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgb(255 255 255/.08)}
+.hero small{opacity:.8;font-weight:600;font-size:14px}
+.hero .bal{font-size:clamp(32px,9vw,44px);font-weight:800;line-height:1.1;margin:4px 0 16px;overflow-wrap:anywhere}
+.hero .io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;position:relative;z-index:1}
+.hero .io div{background:rgb(255 255 255/.12);border-radius:16px;padding:10px 12px}
+.hero .io b{display:block;font-size:18px;overflow-wrap:anywhere}
+.hero .io span{font-size:13px;opacity:.85}
+#status{font-size:12px;color:var(--mut);margin:8px 4px 0}
+</style>
+<header>
+ <div class="bar0">
+  <div><small>Сайн байна уу</small><h1>Манай гэр бүлийн Санхүү</h1></div>
+  <div class="hb"><button type="button" id="bgBtn" class="ghost" aria-label="Арын зураг солих" title="Арын зураг солих"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button>
+  <input type="month" id="mon" aria-label="Сар"></div>
+ </div>
+ <div class="hero">
+  <small>Энэ сарын үлдэгдэл</small>
+  <div class="bal" id="sBal">0₮</div>
+  <div class="io">
+   <div><span>↓ Орлого</span><b id="sIn">0₮</b></div>
+   <div><span>↑ Зарлага</span><b id="sOut">0₮</b></div>
+  </div>
+ </div>
+ <p id="status">✓ Энэ утсанд хадгалагдана — интернэтгүй ч ажиллана</p>
+</header>
+
+<style>
+#alerts{display:grid;gap:8px;margin-top:12px}
+#alerts p{margin:0;padding:12px 14px;border-radius:14px;font-weight:600;font-size:14px}
+#alerts .over{background:color-mix(in srgb,var(--out) 14%,var(--card));color:var(--out)}
+#alerts .near{background:var(--warn);color:var(--warnk)}
+main{padding-top:16px}
+section[data-p]{display:none}section[data-p].on{display:block}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:var(--sh);margin-bottom:14px}
+.card h2{font-size:18px;margin-bottom:12px}
+.card.soft{background:var(--prs);box-shadow:none}
+.head{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px}
+.head h2{font-size:18px}
+form{display:grid;gap:12px}
+form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px}
+.seg button{background:transparent;color:var(--mut);min-height:42px;border-radius:11px}
+.seg button.on[data-k=out]{background:var(--out);color:#fff}
+.seg button.on[data-k=in]{background:var(--in);color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.tools{display:flex;gap:8px;margin-bottom:12px}
+.tools input{flex:1;background:var(--card)}
+.tools select{width:auto;background:var(--card)}
+.list{display:grid}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--prs);color:var(--pr);font-size:15px}
+.ic.in{background:color-mix(in srgb,var(--in) 15%,var(--card));color:var(--in)}
+.it b{display:block;overflow-wrap:anywhere}
+.it .m{font-size:13px;color:var(--mut)}
+.it .a{font-weight:800;text-align:end;white-space:nowrap}
+.a.in{color:var(--in)}.a.out{color:var(--ink)}
+.it .act{grid-column:2/-1;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.it .full{grid-column:1/-1}
+.empty{color:var(--mut);padding:20px 4px;text-align:center;font-size:15px}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pr);border-radius:99px}
+.bar i.near{background:#f0a531}.bar i.over{background:var(--out)}
+.big{font-size:30px;font-weight:800;line-height:1.1;color:var(--pr)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.date{font-size:13px;font-weight:700;color:var(--mut);margin:14px 4px 0}
+</style>
+<div id="alerts"></div>
+<main>
+
+<section data-p="guilgee">
+ <div class="tools">
+  <input id="q" type="search" placeholder="Хайх…">
+  <select id="fk" aria-label="Шүүлтүүр"><option value="">Бүгд</option><option value="out">Зарлага</option><option value="in">Орлого</option></select>
+ </div>
+ <div class="card" style="padding:4px 16px"><div class="list" id="txList"></div></div>
+</section>
+
+<section data-p="tusuv">
+ <div class="card soft" id="budSum"></div>
+ <div class="card"><h2>Төсөв тавих</h2>
+  <form id="budForm">
+   <div class="two">
+    <label>Ангилал<select id="budCat"></select></label>
+    <label>Сарын хязгаар ₮<input id="budAmt" type="number" inputmode="numeric" min="1" step="1" required></label>
+   </div>
+   <button type="submit">Хадгалах</button>
+  </form>
+  <p class="note">80%-д хүрэхэд шар, хэтэрвэл улаан анхааруулга гарна. Төсөв сар бүр давтагдана.</p>
+ </div>
+ <div class="card" style="padding:4px 16px"><div class="list" id="budList"></div></div>
+</section>
+
+<style>
+.crow{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;font-size:14px}
+.crow span:last-child{font-weight:700;white-space:nowrap}
+.mrow{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:10px;padding:8px 0}
+.mrow .b{display:grid;gap:4px}
+.mrow .b div{height:10px;border-radius:99px;background:var(--in)}
+.mrow .b div.o{background:var(--out)}
+.mrow small{font-size:12px;color:var(--mut)}
+.key{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:6px}
+.key i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--in);margin-right:6px}
+.key i.o{background:var(--out)}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.stat div{background:var(--card);border-radius:14px;padding:10px 12px}
+.stat span{font-size:12px;color:var(--mut);font-weight:600}
+.stat b{display:block;overflow-wrap:anywhere}
+</style>
+<section data-p="tailan">
+ <div class="card soft" id="repSum"></div>
+ <div class="card"><h2>Зарлага ангиллаар</h2><div id="repCat"></div></div>
+ <div class="card"><h2>Сүүлийн 6 сар</h2>
+  <div class="key"><span><i></i>Орлого</span><span><i class="o"></i>Зарлага</span></div>
+  <div id="repMon"></div></div>
+</section>
+
+<section data-p="hurimtlal">
+ <div id="goalList"></div>
+ <div class="card"><h2>Шинэ хуримтлал</h2>
+  <form id="goalForm">
+   <label>Зорилгын нэр<input id="gName" type="text" maxlength="50" placeholder="ж: Шинэ утас" required></label>
+   <div class="two">
+    <label>Зорилтот дүн ₮<input id="gTarget" type="number" inputmode="numeric" min="1" step="1" required></label>
+    <label>Хугацаа<input id="gDate" type="date"></label>
+   </div>
+   <button type="submit">Үүсгэх</button>
+  </form>
+ </div>
+</section>
+
+<style>
+.pad{background:light-dark(#fffbea,#2a2414);border-radius:20px;padding:14px 16px 8px;box-shadow:var(--sh);margin-bottom:14px}
+.pad h2{font-size:20px;margin-bottom:6px}
+.nadd{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:8px}
+.nadd input{border:0;background:transparent;padding:8px 0;flex:1}
+.chip{width:auto;min-height:34px;padding:4px 10px;border:0;border-radius:99px;background:var(--prs);color:var(--pr);font-weight:700;font-size:13px}
+.chip.sm{min-height:30px;font-size:12px;padding:2px 8px;max-width:8.5em}
+.nrow{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.nrow input[type=checkbox]{width:24px;min-height:24px;flex:none;accent-color:var(--in);border-radius:50%}
+.nrow .nm{flex:1;overflow-wrap:anywhere;cursor:pointer}
+.nrow.done .nm{text-decoration:line-through;color:var(--mut)}
+.nrow .pr{width:96px;flex:none;min-height:38px;padding:6px 10px;text-align:end;font-weight:800}
+.nrow .x{background:none;color:var(--mut);min-height:36px;padding:0 6px;font-size:18px}
+.nsub{font-size:13px;font-weight:700;color:var(--mut);margin:12px 0 2px}
+</style>
+<section data-p="jagsaalt">
+ <div class="card soft" id="shopSum"></div>
+ <div class="pad">
+  <h2>Авах зүйлс</h2>
+  <form id="shopForm" class="nadd">
+   <span aria-hidden="true" style="color:var(--mut);font-size:22px">+</span>
+   <input id="sName" type="text" maxlength="60" placeholder="Юу авах вэ? бичээд Enter" autocomplete="off" aria-label="Юу авах">
+   <select id="sCat" class="chip" aria-label="Төрөл"></select>
+  </form>
+  <div id="shopList"></div>
+ </div>
+ <button type="button" id="shopBuy" style="width:100%">Авсан зүйлсийг зарлагад бүртгэх</button>
+</section>
+</main>
+</div>
+
+<style>
+nav{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav a{display:grid;justify-items:center;gap:2px;padding:8px 2px 10px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a.on{color:var(--pr)}
+#fab{position:fixed;right:max(16px,calc(50% - 264px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:9;width:60px;height:60px;border-radius:20px;font-size:32px;line-height:1;padding:0;box-shadow:0 8px 24px rgb(91 63 209/.4)}
+#fab[hidden]{display:none}
+</style>
+<button id="fab" type="button" aria-label="Гүйлгээ нэмэх">+</button>
+<nav><div class="in">
+ <a href="#guilgee" data-t="guilgee"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Гүйлгээ</a>
+ <a href="#tusuv" data-t="tusuv"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 6"/></svg>Төсөв</a>
+ <a href="#tailan" data-t="tailan"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Тайлан</a>
+ <a href="#hurimtlal" data-t="hurimtlal"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Хуримтлал</a>
+ <a href="#jagsaalt" data-t="jagsaalt"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg>Авах зүйлс</a>
+</div></nav>
+
+<style>
+#sheet,.sheet{position:fixed;inset:0;z-index:20;background:rgb(16 10 40/.45);display:none;align-items:end;justify-content:center}
+#sheet.on,.sheet.on{display:flex}
+#sheet .pan,.sheet .pan{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .2s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.pan .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.amt input{font-size:28px;font-weight:800;min-height:60px}
+#toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1d1730;color:#fff;padding:6px 6px 6px 16px;border-radius:14px;display:none;gap:12px;align-items:center;z-index:30;max-width:calc(100% - 32px);font-size:14px}
+#toast.on{display:flex}
+#toast button{background:#a68cff;color:#1d1730}
+</style>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="txTitle">
+ <div class="pan">
+  <div class="grab"></div>
+  <div class="h"><h2 id="txTitle">Гүйлгээ нэмэх</h2><button type="button" class="link" id="txCancel">Хаах</button></div>
+  <form id="txForm">
+   <div class="seg" role="group" aria-label="Төрөл"><button type="button" data-k="out" class="on">Зарлага</button><button type="button" data-k="in">Орлого</button></div>
+   <label class="amt">Дүн ₮<input id="txAmt" type="number" inputmode="numeric" min="1" step="1" placeholder="0" required></label>
+   <label>Ангилал<select id="txCat"></select></label>
+   <div class="two">
+    <label>Огноо<input id="txDate" type="date" required></label>
+    <label>Тайлбар<input id="txNote" type="text" maxlength="80" placeholder="ж: өдрийн хоол"></label>
+   </div>
+   <button type="submit" id="txBtn">Нэмэх</button>
+  </form>
+ </div>
+</div>
+<style>
+.bgg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 10px}
+.bgt{background:none;color:var(--ink);padding:0;min-height:0;display:grid;gap:4px;font-size:12px;font-weight:600;border-radius:0}
+.bgt i{display:block;aspect-ratio:.6;border-radius:14px;border:1px solid var(--line);background-size:cover;background-position:center}
+.bgt.on i{border:3px solid var(--pr)}
+.bgt.on{color:var(--pr);font-weight:800}
+.bgt i.add{display:grid;place-items:center;background:var(--prs);color:var(--pr);font-size:28px;font-style:normal}
+.upl{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border-radius:14px;background:var(--prs);color:var(--pr);font-weight:700;margin-top:14px;cursor:pointer}
+.upl input{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<div id="bgSheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="bgTitle">
+ <div class="pan">
+  <div class="grab"></div>
+  <div class="h"><h2 id="bgTitle">Арын зураг</h2><button type="button" class="link" id="bgClose">Хаах</button></div>
+  <div class="bgg" id="bgGrid"></div>
+  <label class="upl">Утаснаасаа зураг сонгох<input type="file" id="bgFile" accept="image/*"></label>
+ </div>
+</div>
+<div id="toast" role="status"><span id="toastT"></span><button type="button" class="sm" id="undo">Буцаах</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const OUT=['Хоол хүнс','Унаа','Байр, түрээс','Утас, интернэт','Сургалт','Хувцас','Эрүүл мэнд','Зугаа цэнгэл','Гэр ахуй','Хуримтлал','Бусад'];
+const IN=['Цалин','Тэтгэлэг','Цагийн ажил','Онлайн ажил','Бэлэг','Бусад орлого'];
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')+'₮';
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const opts=a=>a.map(c=>`<option>${esc(c)}</option>`).join('');
+const ini=s=>esc(String(s||'?').trim().slice(0,1).toUpperCase());
+const MN=['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
+const dlabel=d=>{if(d===today())return 'Өнөөдөр';const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate());if(d===ys)return 'Өчигдөр';const [a,b,c]=d.split('-');return MN[+b-1]+'ын '+(+c)};
+
+let items=new Map(),col=null,mode='local',kind='out',editId=null,lastDel=null,toastT;
+const LK='mini-sanhuu-v1';
+const all=k=>[...items.values()].filter(x=>x.k===k);
+
+function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LK)||'[]');items=new Map(a.map(x=>[x.id,x]))}catch(e){}}
+function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(LK,JSON.stringify([...items.values()]))}catch(e){}}
+function put(x){items.set(x.id,x);render();if(col)col.doc(x.id).set(x).catch(err);else saveLocal()}
+function del(id){const x=items.get(id);if(!x)return;items.delete(id);render();if(col)col.doc(id).delete().catch(err);else saveLocal();lastDel=[x];toast('Устгалаа',true)}
+function err(){$('status').textContent='Хадгалахад алдаа гарлаа. Дахин оролдоно уу.'}
+function toast(t,u){$('toastT').textContent=t;$('undo').hidden=!u;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
+$('undo').onclick=()=>{if(lastDel)lastDel.forEach(put);lastDel=null;$('toast').classList.remove('on')};
+
+$('mon').value=now.getFullYear()+'-'+pad(now.getMonth()+1);
+$('mon').onchange=render;
+const mon=()=>$('mon').value||today().slice(0,7);
+
+const setCats=()=>{$('txCat').innerHTML=opts(kind==='out'?OUT:IN)};
+const setKind=k=>{kind=k;document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.k===k));setCats();$('txBtn').style.background=k==='in'?'var(--in)':''};
+setCats();
+$('budCat').innerHTML=opts(OUT.filter(c=>c!=='Хуримтлал'));
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setKind(b.dataset.k));
+
+// tabs
+function tab(){const t=(location.hash||'#guilgee').slice(1);const ok=[...document.querySelectorAll('section[data-p]')].some(s=>s.dataset.p===t)?t:'guilgee';
+ document.querySelectorAll('section[data-p]').forEach(s=>s.classList.toggle('on',s.dataset.p===ok));
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===ok));
+ $('fab').hidden=ok!=='guilgee';scrollTo(0,0)}
+addEventListener('hashchange',tab);tab();
+
+// sheet
+function openSheet(x){editId=x?x.id:null;setKind(x?x.t:'out');
+ $('txAmt').value=x?x.amt:'';if(x)$('txCat').value=x.cat;$('txDate').value=x?x.date:today();$('txNote').value=x?x.note||'':'';
+ $('txTitle').textContent=x?'Гүйлгээ засах':'Гүйлгээ нэмэх';$('txBtn').textContent=x?'Хадгалах':'Нэмэх';
+ $('sheet').classList.add('on');setTimeout(()=>$('txAmt').focus(),60)}
+function closeSheet(){$('sheet').classList.remove('on');editId=null}
+$('fab').onclick=()=>openSheet();
+$('txCancel').onclick=closeSheet;
+$('sheet').onclick=e=>{if(e.target===$('sheet'))closeSheet()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();$('bgSheet')?.classList.remove('on')}});
+$('txForm').onsubmit=e=>{e.preventDefault();const amt=+$('txAmt').value;if(!(amt>0))return;
+ const old=editId&&items.get(editId);
+ put({id:editId||uid(),k:'tx',t:kind,amt,cat:$('txCat').value,date:$('txDate').value||today(),note:$('txNote').value.trim(),ts:old?old.ts:Date.now()});
+ toast(old?'Хадгаллаа':(kind==='in'?'Орлого':'Зарлага')+' нэмэгдлээ');closeSheet()};
+$('q').oninput=render;$('fk').onchange=render;
+$('txList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;
+ if(b.dataset.a==='del')del(id);if(b.dataset.a==='ed')openSheet(items.get(id))};
+
+// budgets
+$('budForm').onsubmit=e=>{e.preventDefault();const cat=$('budCat').value,amt=+$('budAmt').value;if(!(amt>0))return;
+ const ex=all('bud').find(b=>b.cat===cat);put({id:ex?ex.id:uid(),k:'bud',cat,amt});$('budAmt').value='';toast(cat+' төсөв хадгалагдлаа')};
+$('budList').onclick=e=>{const b=e.target.closest('button[data-a=del]');if(b)del(b.dataset.id)};
+
+// goals
+$('goalForm').onsubmit=e=>{e.preventDefault();const target=+$('gTarget').value;if(!(target>0))return;
+ put({id:uid(),k:'goal',name:$('gName').value.trim(),target,saved:0,due:$('gDate').value||'',ts:Date.now()});
+ $('gName').value='';$('gTarget').value='';$('gDate').value='';toast('Хуримтлал үүслээ')};
+$('goalList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id,g=items.get(id);
+ if(b.dataset.a==='del')return del(id);
+ const inp=$('ga-'+id),amt=+inp.value;if(!(amt>0)){inp.focus();return}
+ const sign=b.dataset.a==='add'?1:-1;const val=sign>0?amt:Math.min(amt,g.saved);
+ put({...g,saved:Math.max(0,g.saved+sign*val)});
+ if($('gt-'+id).checked)put({id:uid(),k:'tx',t:sign>0?'out':'in',amt:val,cat:sign>0?'Хуримтлал':'Бусад орлого',date:today(),note:(sign>0?'Хуримтлал: ':'Хуримтлалаас авсан: ')+g.name,ts:Date.now()});
+ toast(sign>0?fm(val)+' хуримтлуулав':fm(val)+' гаргаж авав')};
+
+// shopping (тэмдэглэл шиг)
+const SC=OUT.filter(c=>c!=='Хуримтлал');
+$('sCat').innerHTML=opts(SC);
+const scOpts=v=>SC.map(c=>`<option${c===v?' selected':''}>${esc(c)}</option>`).join('');
+$('shopForm').onsubmit=e=>{e.preventDefault();const name=$('sName').value.trim();if(!name)return;
+ put({id:uid(),k:'shop',name,cat:$('sCat').value,qty:1,price:0,done:false,ts:Date.now()});
+ $('sName').value='';$('sName').focus()};
+let shopTimer=null,shopPending=false;
+$('shopList').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=items.get(b.dataset.id);if(!x)return;
+ if(b.dataset.a==='del'){del(x.id);return}
+ if(b.dataset.a==='tog'||b.dataset.a==='nm'){const d=!x.done;put({...x,done:d});
+  if(d&&!x.price)setTimeout(()=>$('pr-'+x.id)?.focus(),30)}};
+$('shopList').onchange=e=>{const t=e.target;const x=items.get(t.dataset.id);if(!x)return;
+ if(t.dataset.a==='cat')put({...x,cat:t.value});
+ if(t.dataset.a==='pr'){clearTimeout(shopTimer);put({...x,price:Math.max(0,+t.value.replace(/\D/g,'')||0)})}};
+$('shopList').oninput=e=>{const t=e.target;if(t.dataset.a!=='pr')return;const x=items.get(t.dataset.id);if(!x)return;
+ const nx={...x,price:Math.max(0,+t.value.replace(/\D/g,'')||0)};items.set(x.id,nx);shopSum();
+ clearTimeout(shopTimer);shopTimer=setTimeout(()=>{if(col)col.doc(x.id).set(nx).catch(err);else saveLocal()},800)};
+$('shopList').addEventListener('focusout',()=>setTimeout(()=>{if(shopPending&&!$('shopList').contains(document.activeElement)){shopPending=false;render()}},0));
+$('shopBuy').onclick=()=>{const done=all('shop').filter(s=>s.done),ok=done.filter(s=>s.price>0),miss=done.length-ok.length;
+ if(!ok.length){toast(done.length?'Авсан зүйлсийнхээ үнийг бичнэ үү':'Эхлээд авсан зүйлсээ ✓ тэмдэглэнэ үү');return}
+ ok.forEach(s=>{put({id:uid(),k:'tx',t:'out',amt:(s.qty||1)*s.price,cat:s.cat||'Хоол хүнс',date:today(),note:s.name+((s.qty||1)>1?' ×'+s.qty:''),ts:Date.now()});
+  items.delete(s.id);if(col)col.doc(s.id).delete().catch(err)});saveLocal();render();
+ toast(ok.length+' зүйлийг зарлагад бүртгэлээ'+(miss?` (${miss} зүйлийн үнэ бичигдээгүй)`:''))};
+function shopSum(){const sh=all('shop'),dn=sh.filter(x=>x.done),tot=dn.reduce((s,x)=>s+(x.qty||1)*(x.price||0),0);
+ const cm=txM(today().slice(0,7)),bal=sumT(cm,'in')-sumT(cm,'out');
+ $('shopSum').innerHTML=`<div class="m" style="font-weight:700;color:var(--mut)">Авсан зүйлсийн нийт үнэ</div><div class="big">${fm(tot)}</div>
+  <p class="note" style="margin:4px 0 0">Авсан ${dn.length} · Авах ${sh.length-dn.length} зүйл</p>
+  ${tot?`<p class="note" style="font-weight:700;color:${bal-tot<0?'var(--out)':'var(--ink)'}">Зарлагад бүртгэвэл сарын үлдэгдэл: ${fm(bal-tot)}</p>`:''}`;
+ $('shopBuy').hidden=!dn.length}
+function shopList(){const ae=document.activeElement;if(ae&&ae.classList.contains('pr')&&$('shopList').contains(ae)){shopPending=true;return}
+ const sh=all('shop'),row=s=>`<div class="nrow${s.done?' done':''}"><input type="checkbox" data-a="tog" data-id="${esc(s.id)}" ${s.done?'checked':''} aria-label="Авсан">
+  <span class="nm" data-a="nm" data-id="${esc(s.id)}">${esc(s.name)}${(s.qty||1)>1?' ×'+s.qty:''}</span>
+  <select class="chip sm" data-a="cat" data-id="${esc(s.id)}" aria-label="Төрөл">${scOpts(s.cat||'Хоол хүнс')}</select>
+  ${s.done?`<input class="pr" id="pr-${esc(s.id)}" data-a="pr" data-id="${esc(s.id)}" inputmode="numeric" placeholder="Үнэ ₮" value="${s.price?esc(s.price):''}" aria-label="Үнэ">`:''}
+  <button type="button" class="x" data-a="del" data-id="${esc(s.id)}" aria-label="Устгах">×</button></div>`;
+ const left=sh.filter(s=>!s.done).sort((a,b)=>a.ts-b.ts),dn=sh.filter(s=>s.done).sort((a,b)=>a.ts-b.ts);
+ $('shopList').innerHTML=!sh.length?'<p class="empty" style="padding:14px 0;text-align:start">Жагсаалт хоосон. Дээр юу авахаа бичээрэй.</p>'
+  :left.map(row).join('')+(dn.length?'<div class="nsub">Авсан</div>'+dn.map(row).join(''):'')}
+
+const txM=m=>all('tx').filter(t=>(t.date||'').slice(0,7)===m);
+const sumT=(a,k)=>a.filter(t=>t.t===k).reduce((s,t)=>s+(+t.amt||0),0);
+const spentBy=m=>{const o={};txM(m).filter(t=>t.t==='out').forEach(t=>o[t.cat]=(o[t.cat]||0)+(+t.amt||0));return o};
+const lvl=p=>p>=1?'over':p>=.8?'near':'';
+
+function render(){
+ const m=mon(),tx=txM(m),inc=sumT(tx,'in'),out=sumT(tx,'out'),bal=inc-out,sp=spentBy(m),buds=all('bud');
+ $('sIn').textContent=fm(inc);$('sOut').textContent=fm(out);$('sBal').textContent=fm(bal);
+
+ const al=buds.map(b=>({b,s:sp[b.cat]||0,p:(sp[b.cat]||0)/b.amt})).filter(x=>x.p>=.8).sort((a,b)=>b.p-a.p);
+ $('alerts').innerHTML=al.map(x=>x.p>=1?`<p class="over">⚠ ${esc(x.b.cat)}: төсөв ${fm(x.s-x.b.amt)}-ээр хэтэрлээ</p>`
+  :`<p class="near">${esc(x.b.cat)}: төсвийн ${Math.round(x.p*100)}% зарцуулсан, ${fm(x.b.amt-x.s)} үлдлээ</p>`).join('')+(bal<0&&tx.length?`<p class="over">⚠ Зарлага орлогоосоо ${fm(-bal)}-ээр их байна</p>`:'');
+
+ // tx list grouped by date
+ const q=$('q').value.trim().toLowerCase(),fk=$('fk').value;
+ const list=tx.filter(t=>(!fk||t.t===fk)&&(!q||(t.note+' '+t.cat).toLowerCase().includes(q))).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
+ let last='';
+ $('txList').innerHTML=list.length?list.map(t=>{const h=t.date!==last?`<div class="date full">${esc(dlabel(t.date))}</div>`:'';last=t.date;
+  return h+`<div class="it"><div class="ic ${t.t}">${ini(t.cat)}</div><div><b>${esc(t.note||t.cat)}</b><div class="m">${esc(t.cat)}</div></div>
+  <div class="a ${t.t}">${t.t==='in'?'+':'−'}${fm(t.amt)}</div>
+  <div class="act"><button class="link" data-a="ed" data-id="${esc(t.id)}">Засах</button><button class="link" data-a="del" data-id="${esc(t.id)}">Устгах</button></div></div>`}).join('')
+  :`<p class="empty">${q||fk?'Хайлтад тохирох гүйлгээ алга.':'Энэ сард гүйлгээ алга.<br>Доорх <b>+</b> товчоор эхний гүйлгээгээ нэмээрэй.'}</p>`;
+
+ // budgets
+ const tb=buds.reduce((s,b)=>s+b.amt,0),ts=buds.reduce((s,b)=>s+(sp[b.cat]||0),0);
+ const [yy,mm]=m.split('-').map(Number),dim=new Date(yy,mm,0).getDate();
+ const isCur=m===today().slice(0,7),left=isCur?dim-new Date().getDate()+1:dim;
+ $('budSum').innerHTML=buds.length?`<div class="m" style="font-weight:700;color:var(--mut)">Төсвөөс үлдсэн</div><div class="big">${fm(tb-ts)}</div>
+  <div class="bar" style="margin:10px 0 6px"><i class="${lvl(ts/tb)}" style="width:${Math.min(100,ts/tb*100)}%"></i></div>
+  <div class="note" style="margin:0">${fm(ts)} / ${fm(tb)}${isCur&&tb>ts?` · өдөрт ${fm((tb-ts)/left)} зарцуулж болно`:''}</div>`
+  :'<b>Төсөв тавиагүй байна</b><p class="note">Ангилал бүрт сарын хязгаар тавибал хэтрэхээс өмнө анхааруулна.</p>';
+ $('budList').parentElement.hidden=!buds.length;
+ $('budList').innerHTML=buds.sort((a,b)=>a.cat.localeCompare(b.cat)).map(b=>{const s=sp[b.cat]||0,p=s/b.amt;
+  return `<div class="it"><div class="ic">${ini(b.cat)}</div><div><b>${esc(b.cat)}</b><div class="m">${fm(s)} / ${fm(b.amt)}</div></div>
+  <div class="a" style="color:${p>=1?'var(--out)':'inherit'}">${p>=1?'+'+fm(s-b.amt):fm(b.amt-s)}<div class="m" style="font-weight:600">${p>=1?'хэтэрсэн':'үлдсэн'}</div></div>
+  <div class="full bar"><i class="${lvl(p)}" style="width:${Math.min(100,p*100)}%"></i></div>
+  <div class="act"><button class="link" data-a="del" data-id="${esc(b.id)}">Устгах</button></div></div>`}).join('');
+
+ // report
+ const cats=Object.entries(sp).sort((a,b)=>b[1]-a[1]),mx=cats[0]?.[1]||1;
+ $('repCat').innerHTML=cats.length?cats.map(([c,v])=>`<div class="crow"><span>${esc(c)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span>${fm(v)}</span></div>`).join('')
+  :'<p class="empty">Энэ сард зарлага бүртгэгдээгүй.</p>';
+ const days=isCur?new Date().getDate():dim,rate=inc?Math.round(bal/inc*100):0;
+ $('repSum').innerHTML=`<div class="m" style="font-weight:700;color:var(--mut)">${bal>=0?'Орлогоосоо хэмнэсэн':'Орлогоосоо илүү зарцуулсан'}</div><div class="big">${Math.abs(rate)}%</div>
+  <div class="stat"><div><span>Өдрийн дундаж</span><b>${fm(out/days)}</b></div><div><span>Хамгийн их</span><b>${cats[0]?esc(cats[0][0]):'—'}</b></div>
+  <div><span>Гүйлгээ</span><b>${tx.length}</b></div><div><span>Хуримтлалд</span><b>${fm(sp['Хуримтлал']||0)}</b></div></div>`;
+ const ms=[];for(let i=5;i>=0;i--){const d=new Date(yy,mm-1-i,1);ms.push(d.getFullYear()+'-'+pad(d.getMonth()+1))}
+ const md=ms.map(x=>{const t=txM(x);return {x,i:sumT(t,'in'),o:sumT(t,'out')}}),mmx=Math.max(1,...md.map(d=>Math.max(d.i,d.o)));
+ $('repMon').innerHTML=md.map(d=>`<div class="mrow"><b style="font-size:14px">${MN[+d.x.slice(5)-1].replace('-р сар','')}-р</b><div class="b"><div style="width:${Math.max(1,d.i/mmx*100)}%"></div><div class="o" style="width:${Math.max(1,d.o/mmx*100)}%"></div><small>+${fm(d.i)} · −${fm(d.o)}</small></div></div>`).join('');
+
+ // goals
+ const gs=all('goal').sort((a,b)=>a.ts-b.ts);
+ $('goalList').innerHTML=gs.length?gs.map(g=>{const p=g.saved/g.target,rest=Math.max(0,g.target-g.saved);
+  let per='';if(g.due&&rest>0){const dd=new Date(g.due+'T00:00'),ml=(dd.getFullYear()-now.getFullYear())*12+dd.getMonth()-now.getMonth()+1;per=ml>0?`Сард ${fm(rest/ml)} хуримтлуулах хэрэгтэй`:'Хугацаа дууссан'}
+  const gid=esc(g.id);
+  return `<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:start"><div><h2 style="margin:0">${esc(g.name)}</h2><div class="m" style="color:var(--mut);font-size:13px">${g.due?esc(g.due)+' хүртэл':'Хугацаагүй'}</div></div>
+  <div class="big" style="font-size:24px">${p>=1?'✓':Math.round(p*100)+'%'}</div></div>
+  <div class="bar" style="margin:12px 0 6px"><i style="width:${Math.min(100,p*100)}%;background:var(--in)"></i></div>
+  <div style="font-size:14px"><b>${fm(g.saved)}</b> <span style="color:var(--mut)">/ ${fm(g.target)}</span></div>
+  ${per?`<p class="note">${per}</p>`:''}
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><input id="ga-${gid}" type="number" inputmode="numeric" min="1" placeholder="Дүн ₮" style="flex:1 1 120px;width:auto" aria-label="Дүн">
+  <button data-a="add" data-id="${gid}">+ Нэмэх</button><button class="ghost" data-a="sub" data-id="${gid}">− Авах</button></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><label style="font-size:13px;display:flex;gap:8px;align-items:center;color:var(--mut)"><input id="gt-${gid}" type="checkbox" checked style="width:18px;min-height:18px;accent-color:var(--pr)">гүйлгээнд бүртгэх</label>
+  <button class="link" data-a="del" data-id="${gid}">Устгах</button></div></div>`}).join('')
+  :'<div class="card soft"><b>Хуримтлалын зорилго алга</b><p class="note">Жишээ нь “Зуны аялал 800,000₮” гэж үүсгээд сар бүр нэмээрэй.</p></div>';
+
+ // shopping
+ shopSum();shopList();
+}
+
+loadLocal();render();
+(async()=>{
+ const t=setTimeout(()=>{if(mode==='local')$('status').textContent='✓ Энэ утсанд хадгалагдана — интернэтгүй ч ажиллана'},10000);
+ try{
+  const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');
+  const id=db&&u?await u.id():null;
+  if(!id)throw 0;
+  col=db.collection('data/users/'+id);mode='db';
+  col.onSnapshot(s=>{clearTimeout(t);items=new Map(s.docs.map(d=>{const v=d.data();const k=v.id||d.id;return [k,{...v,id:k}]}));render();$('status').textContent='✓ Таны бүртгэлд хадгалагдана — утас, компьютерээс адилхан харагдана'},
+   ()=>{clearTimeout(t);$('status').textContent='Хадгалах санг уншиж чадсангүй'});
+ }catch(e){clearTimeout(t);mode='local';$('status').textContent='✓ Энэ утсанд хадгалагдана — интернэтгүй ч ажиллана'}
+})();
+
+// ---------- Арын зураг ----------
+const BK='mini-sanhuu-bg';
+const svgU=s=>'url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">'+s+'</svg>')+'")';
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const wave=(top,h,f,ph,col)=>{let d='M0 800';for(let x=0;x<=408;x+=8)d+=` L${x} ${(800*top+Math.sin(x/400*Math.PI*2*f+ph)*800*h).toFixed(1)}`;return `<path d="${d} L400 800Z" fill="${col}"/>`};
+const art={
+ none:()=>'',
+ hills:()=>wave(.6,.05,1,0,'#b9a6ff55')+wave(.7,.04,1,1.6,'#ffb3d166')+wave(.8,.035,1.2,3.1,'#a58bff80'),
+ waves:()=>wave(.66,.025,3,0,'#74d3ff55')+wave(.74,.025,3,1.2,'#56e0c266')+wave(.83,.025,3,2.4,'#3fa9f580'),
+ bubbles:()=>{seed=7;const c=['#ff8fb140','#ffc46b40','#a58bff40','#62d9b540'];let o='';for(let i=0;i<18;i++)o+=`<circle cx="${rnd()*400}" cy="${rnd()*800}" r="${20+rnd()*60}" fill="${c[i%4]}"/>`;return o},
+ sunset:()=>'<circle cx="288" cy="496" r="80" fill="#ffb15c99"/>'+wave(.68,.04,1,.5,'#ff9a8b66')+wave(.78,.035,1.3,2.2,'#f2779b80'),
+ flowers:()=>{seed=7;const c=['#ff8fb170','#b79cff70','#ffb86b70'];let o='';for(let i=0;i<14;i++){const x=rnd()*400,y=280+rnd()*520,s=10+rnd()*10;for(let k=0;k<5;k++){const a=k*2*Math.PI/5;o+=`<circle cx="${x+Math.cos(a)*s}" cy="${y+Math.sin(a)*s}" r="${s*.8}" fill="${c[i%3]}"/>`}o+=`<circle cx="${x}" cy="${y}" r="${s*.5}" fill="#ffd54f99"/>`}return o},
+ stars:()=>{seed=7;let o='<circle cx="320" cy="112" r="42" fill="#ffe38a66"/>';for(let i=0;i<45;i++)o+=`<circle cx="${rnd()*400}" cy="${rnd()*800}" r="${1.5+rnd()*2.5}" fill="#7c6cff99"/>`;return o}
+};
+const PRE=[['Энгийн','#f4f1fb','#f4f1fb','none'],['Лаванда толгод','#ede7ff','#ffe3f1','hills'],['Далайн давалгаа','#ddf6ff','#e6fff5','waves'],['Бөмбөлөг','#fff4e0','#ffe6ee','bubbles'],['Нар жаргах','#ffe9c9','#ffd3de','sunset'],['Цэцэг','#eaffe8','#fff7d6','flowers'],['Одот тэнгэр','#e4e8ff','#f3e4ff','stars']];
+const preCss=p=>(p[3]==='none'?'':svgU(art[p[3]]())+' center/cover no-repeat, ')+`linear-gradient(${p[1]},${p[2]})`;
+const PCSS=PRE.map(preCss);
+let bg={i:0,photo:null};
+try{bg={...bg,...JSON.parse(localStorage.getItem(BK)||'{}')}}catch(e){}
+function applyBg(){const l=$('bgl');const ph=bg.i===-1&&bg.photo;l.classList.toggle('photo',!!ph);
+ l.style.background=ph?`url("${bg.photo}") center/cover no-repeat`:(bg.i>0&&PCSS[bg.i]?PCSS[bg.i]:'');
+ $('bgGrid').innerHTML=PRE.map((p,i)=>`<button type="button" class="bgt${bg.i===i?' on':''}" data-i="${i}"><i style='background:${PCSS[i]}'></i>${esc(p[0])}</button>`).join('')
+  +`<button type="button" class="bgt${bg.i===-1?' on':''}" data-i="-1">${bg.photo?`<i style='background:url("${bg.photo}") center/cover'></i>`:'<i class="add">+</i>'}Миний зураг</button>`}
+function saveBg(){try{localStorage.setItem(BK,JSON.stringify(bg));return true}catch(e){return false}}
+$('bgBtn').onclick=()=>$('bgSheet').classList.add('on');
+$('bgClose').onclick=()=>$('bgSheet').classList.remove('on');
+$('bgSheet').onclick=e=>{if(e.target===$('bgSheet'))$('bgSheet').classList.remove('on')};
+$('bgGrid').onclick=e=>{const b=e.target.closest('.bgt');if(!b)return;const i=+b.dataset.i;
+ if(i===-1&&!bg.photo){$('bgFile').click();return}bg.i=i;saveBg();applyBg()};
+$('bgFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const img=await createImageBitmap(f);const k=Math.min(1,1400/Math.max(img.width,img.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  const old={...bg};bg={i:-1,photo:cv.toDataURL('image/jpeg',.8)};
+  if(!saveBg()){bg=old;toast('Зураг хэт том байна, өөр зураг сонгоно уу');return}
+  applyBg();toast('Арын зураг солигдлоо')}catch(err){toast('Зургийг уншиж чадсангүй')}};
+applyBg();
+
+}
+
+</script>
+<script>
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>

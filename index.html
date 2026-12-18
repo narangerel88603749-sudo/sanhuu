@@ -62,7 +62,12 @@ body{background:transparent}
 .bar0{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 0 12px}
 .bar0 h1{font-size:22px}
 .bar0 small{display:block;color:var(--mut);font-size:13px;font-weight:600}
-.hb{display:flex;gap:8px;align-items:center}#bgBtn{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:14px}
+.hb{display:flex;gap:8px;align-items:center}
+.who{display:flex;gap:10px;align-items:center;flex:1 0 auto;min-width:max-content}
+.bar0{flex-wrap:wrap}.hb{margin-left:auto}
+[hidden]{display:none!important}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--grad,#6a4cff);color:#fff;font-weight:800;font-size:17px;text-decoration:none;overflow:hidden;box-shadow:0 0 0 2px var(--card)}
+.av img{width:100%;height:100%;object-fit:cover}#bgBtn{width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:14px}
 .bar0 input{width:auto;min-height:40px;padding:6px 10px;background:var(--card);font-weight:700}
 .hero{background:var(--hero);color:#fff;border-radius:24px;padding:20px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-50px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgb(255 255 255/.08)}
@@ -76,7 +81,7 @@ body{background:transparent}
 </style>
 <header>
  <div class="bar0">
-  <div><small>Сайн байна уу</small><h1>Манай гэр бүлийн Санхүү</h1></div>
+  <div class="who"><a href="#profile" id="avBtn" class="av" aria-label="Профайл" title="Профайл"></a><div><small id="hello">Сайн байна уу</small><h1>Манай гэр бүлийн Санхүү</h1></div></div>
   <div class="hb"><button type="button" id="bgBtn" class="ghost" aria-label="Арын зураг солих" title="Арын зураг солих"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7" r="1.2"/></svg></button>
   <input type="month" id="mon" aria-label="Сар"></div>
  </div>
@@ -109,7 +114,7 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
 .seg button{background:transparent;color:var(--mut);min-height:42px;border-radius:11px}
 .seg button.on[data-k=out]{background:var(--out);color:#fff}
 .seg button.on[data-k=in]{background:var(--in);color:#fff}
-.seg button.on[data-d],.seg button.on[data-m]{background:var(--pr);color:#fff}
+.seg button.on[data-d],.seg button.on[data-m],.seg button.on[data-lang]{background:var(--pr);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tools{display:flex;gap:8px;margin-bottom:12px}
 .tools input{flex:1;background:var(--card)}
@@ -159,6 +164,42 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
 </style>
 <div class="sub" id="sub"><a href="#tusuv" data-s="tusuv">Төсөв</a><a href="#togtmol" data-s="togtmol">Тогтмол төлбөр</a><a href="#orzeel" data-s="orzeel">Өр, зээл</a><a href="#tohirgoo" data-s="tohirgoo">Тохиргоо</a></div>
 
+<style>
+.pav{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px}
+.pav .av{width:96px;height:96px;font-size:36px}
+.upl2{color:var(--pr);font-weight:700;font-size:14px;cursor:pointer;position:relative}
+.upl2 input{position:absolute;opacity:0;width:1px;height:1px}
+.ro{background:var(--bg);border-radius:14px;padding:12px 14px;color:var(--mut)}
+</style>
+<section data-p="profile">
+ <div class="card">
+  <div class="pav"><span class="av" id="avBig"></span><label class="upl2">📷 Зураг солих<input type="file" id="pPhoto" accept="image/*"></label></div>
+  <form id="profForm">
+   <label>Нэр<input id="pName" type="text" maxlength="30" placeholder="ж: Нарангэрэл"></label>
+   <div class="two">
+    <label>Утасны дугаар<input id="pPhone" type="tel" inputmode="tel" maxlength="15" placeholder="ж: 99112233"></label>
+    <label>Төрсөн өдөр<input id="pBirth" type="date"></label>
+   </div>
+   <label id="pEmailL" hidden>Имэйл<div class="ro" id="pEmail"></div></label>
+   <button type="submit">Хадгалах</button>
+  </form>
+ </div>
+ <div class="card"><h2>🌐 Хэл</h2>
+  <div class="seg" role="group" aria-label="Хэл"><button type="button" data-lang="mn">Монгол</button><button type="button" data-lang="en">English</button></div>
+ </div>
+ <div class="card" id="acct" hidden><h2>👨‍👩‍👧 Гэр бүл ба бүртгэл</h2>
+  <p style="margin:0" id="acctMe"></p>
+  <p class="note" style="margin:6px 0 12px">Доорх кодыг гэр бүлийнхэндээ өгвөл тэд апп-даа бүртгүүлээд нэгдэнэ.</p>
+  <div class="code" id="famCode"></div>
+  <div class="row2"><button type="button" id="copyCode">Кодыг хуулах</button><button type="button" class="ghost" id="signOut">Гарах</button></div>
+  <p class="nsub" style="margin-top:14px">Гишүүд</p><div id="famMembers"></div>
+ </div>
+ <div class="card">
+  <a href="#tohirgoo" class="ghost" style="display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:var(--prs);color:var(--pr);font-weight:700;text-decoration:none">🔒 Код, Face ID тохируулах</a>
+  <button type="button" id="signOut2" style="width:100%;margin-top:10px;background:var(--out)" hidden>Гарах</button>
+ </div>
+</section>
+
 <section data-p="togtmol">
  <div class="card soft" id="recSum"></div>
  <div id="recList"></div>
@@ -194,13 +235,8 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
 </section>
 
 <section data-p="tohirgoo">
- <div class="card" id="acct" hidden><h2>👨‍👩‍👧 Гэр бүл ба бүртгэл</h2>
-  <p style="margin:0" id="acctMe"></p>
-  <p class="note" style="margin:6px 0 12px">Доорх кодыг гэр бүлийнхэндээ өгвөл тэд апп-даа бүртгүүлээд нэгдэнэ.</p>
-  <div class="code" id="famCode"></div>
-  <div class="row2"><button type="button" id="copyCode">Кодыг хуулах</button><button type="button" class="ghost" id="signOut">Гарах</button></div>
-  <p class="nsub" style="margin-top:14px">Гишүүд</p><div id="famMembers"></div>
- </div>
+ <a href="#profile" class="card" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)"><span class="av" id="avSet"></span><span style="flex:1"><b id="setName">Профайл</b><br><span style="color:var(--mut);font-size:13px">Хувийн мэдээлэл, хэл, гарах</span></span><span style="color:var(--mut);font-size:22px">›</span></a>
+
  <div class="card"><h2>🔒 Аппын түгжээ</h2>
   <p id="lockState" style="margin:0 0 12px"></p>
   <div id="pinSet" hidden>
@@ -452,7 +488,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fm=n=>(n<0?'−':'')+Math.round(Math.abs(n)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')+'₮';
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const opts=a=>a.map(c=>`<option>${esc(c)}</option>`).join('');
+const opts=a=>a.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
 const ini=s=>esc(String(s||'?').trim().slice(0,1).toUpperCase());
 const MN=['1-р сар','2-р сар','3-р сар','4-р сар','5-р сар','6-р сар','7-р сар','8-р сар','9-р сар','10-р сар','11-р сар','12-р сар'];
 const dlabel=d=>{if(d===today())return 'Өнөөдөр';const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+'-'+pad(y.getMonth()+1)+'-'+pad(y.getDate());if(d===ys)return 'Өчигдөр';const [a,b,c]=d.split('-');return MN[+b-1]+'ын '+(+c)};
@@ -528,7 +564,7 @@ $('goalList').onclick=e=>{const b=e.target.closest('button');if(!b)return;const 
 // shopping (тэмдэглэл шиг)
 const SC=OUT.filter(c=>c!=='Хуримтлал');
 $('sCat').innerHTML=opts(SC);
-const scOpts=v=>SC.map(c=>`<option${c===v?' selected':''}>${esc(c)}</option>`).join('');
+const scOpts=v=>SC.map(c=>`<option value="${esc(c)}"${c===v?' selected':''}>${esc(c)}</option>`).join('');
 $('shopForm').onsubmit=e=>{e.preventDefault();const name=$('sName').value.trim();if(!name)return;
  put({id:uid(),k:'shop',name,cat:$('sCat').value,qty:1,price:0,done:false,ts:Date.now()});
  $('sName').value='';$('sName').focus()};
@@ -823,7 +859,7 @@ if(window.IS_PWA){
     await ref.update({members:firebase.firestore.FieldValue.arrayUnion(me.uid),['names.'+me.uid]:window.myName});
     await fs.doc('users/'+me.uid).set({family:code},{merge:true});m.textContent='';joinFam(code);toast(d.data().name+' гэр бүлд нэгдлээ')}catch(err){m.textContent=em(err)}};
   const out=async()=>{try{unsub&&unsub();unsubFam&&unsubFam()}catch(e){}col=null;items=new Map();render();await auth.signOut()};
-  $('fOut').onclick=out;$('signOut').onclick=out;
+  $('fOut').onclick=out;$('signOut').onclick=out;$('signOut2').onclick=out;
   $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(famId);toast('Код хуулагдлаа: '+famId)}catch(e){toast('Код: '+famId)}};
   function joinFam(code){famId=code;$('auth').classList.remove('on');$('acct').hidden=false;$('famCode').textContent=code;
    col=fs.collection('families/'+code+'/items');mode='db';
@@ -832,12 +868,119 @@ if(window.IS_PWA){
     err=>{$('status').textContent='Мэдээлэл уншиж чадсангүй: '+em(err)});
    unsubFam=fs.doc('families/'+code).onSnapshot(d=>{const v=d.data()||{};$('famMembers').innerHTML=Object.values(v.names||{}).map(n=>`<div class="it" style="grid-template-columns:44px minmax(0,1fr)"><div class="ic">${ini(n)}</div><b>${esc(n)}</b></div>`).join('');
     $('acctMe').innerHTML=`<b>${esc(window.myName)}</b> · ${esc(me.email||'')}<br><span style="color:var(--mut)">Гэр бүл: ${esc(v.name||'')}</span>`},()=>{})}
-  async function start(u){me=u;let prof={};try{prof=(await fs.doc('users/'+u.uid).get()).data()||{}}catch(e){}
-   window.myName=u.displayName||prof.name||(u.email||'').split('@')[0];
-   if(prof.family)joinFam(prof.family);else showPane('fam')}
-  auth.onAuthStateChanged(u=>{if(u){if(!me||me.uid!==u.uid)start(u)}else{me=null;famId=null;$('acct').hidden=true;mode='local';col=null;showPane('login')}});
+  async function start(u){me=u;let pr={};try{pr=(await fs.doc('users/'+u.uid).get()).data()||{}}catch(e){}
+   window.myName=u.displayName||pr.name||(u.email||'').split('@')[0];
+   setProf({name:window.myName,email:u.email||'',phone:pr.phone||'',birth:pr.birth||'',photo:pr.photo||''});$('signOut2').hidden=false;
+   window.fbSaveProfile=async p=>{await fs.doc('users/'+u.uid).set(p,{merge:true});if(p.name&&p.name!==window.myName){window.myName=p.name;try{await u.updateProfile({displayName:p.name})}catch(e){}
+    if(famId)try{await fs.doc('families/'+famId).update({['names.'+u.uid]:p.name})}catch(e){}}};
+   if(pr.family)joinFam(pr.family);else showPane('fam')}
+  auth.onAuthStateChanged(u=>{if(u){if(!me||me.uid!==u.uid)start(u)}else{me=null;famId=null;$('acct').hidden=true;$('signOut2').hidden=true;window.fbSaveProfile=null;window.myName='';mode='local';col=null;try{localStorage.removeItem('mini-sanhuu-prof')}catch(e){}window.setProf&&setProf({name:'',email:'',phone:'',birth:'',photo:''});showPane('login')}});
  }
 }
+
+
+// ---------- Профайл ----------
+const PK='mini-sanhuu-prof';let prof={};try{prof=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+const avHtml=p=>p.photo&&/^data:image\//.test(p.photo)?`<img src="${p.photo}" alt="">`:esc(((p.name||'?').trim()[0]||'?').toUpperCase());
+function profUi(){const nm=prof.name||window.myName||'';$('hello').textContent=nm?'Сайн байна уу, '+nm:'Сайн байна уу';
+ ['avBtn','avBig','avSet'].forEach(i=>{const e=$(i);if(e)e.innerHTML=avHtml({...prof,name:nm})});$('setName').textContent=nm||'Профайл';
+ const ae=document.activeElement;if(ae!==$('pName'))$('pName').value=nm;if(ae!==$('pPhone'))$('pPhone').value=prof.phone||'';if(ae!==$('pBirth'))$('pBirth').value=prof.birth||'';
+ $('pEmailL').hidden=!prof.email;$('pEmail').textContent=prof.email||''}
+window.setProf=(p,local)=>{prof={...prof,...p};try{localStorage.setItem(PK,JSON.stringify(prof))}catch(e){}profUi()};
+$('profForm').onsubmit=async e=>{e.preventDefault();const p={name:$('pName').value.trim(),phone:$('pPhone').value.trim(),birth:$('pBirth').value};
+ setProf(p);if(window.fbSaveProfile){try{await window.fbSaveProfile(p)}catch(err){toast('Хадгалахад алдаа гарлаа. Дахин оролдоно уу.');return}}toast('Профайл хадгалагдлаа')};
+$('pPhoto').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const img=await createImageBitmap(f),S=256,k=S/Math.min(img.width,img.height),cv=document.createElement('canvas');cv.width=cv.height=S;
+  cv.getContext('2d').drawImage(img,(S-img.width*k)/2,(S-img.height*k)/2,img.width*k,img.height*k);const photo=cv.toDataURL('image/jpeg',.82);
+  setProf({photo});if(window.fbSaveProfile)await window.fbSaveProfile({photo});toast('Профайл хадгалагдлаа')}catch(err){toast('Зургийг уншиж чадсангүй')}};
+profUi();
+
+
+// ---------- Хэл солих (Монгол / English) ----------
+const EN={
+'Манай гэр бүлийн Санхүү':'Our Family Finance','Манай гэр бүлийн':'Our Family','Мөнгөө ухаалгаар удирдъя':'Manage your money wisely',
+'Сайн байна уу':'Hello','Энэ сарын үлдэгдэл':'Balance this month','Орлого':'Income','Зарлага':'Expense',
+'Гүйлгээ':'Transactions','Тайлан':'Reports','Авах зүйлс':'Shopping','Хуримтлал':'Savings','Бусад':'More','Төсөв':'Budget',
+'Тогтмол төлбөр':'Bills','Өр, зээл':'Debts','Тохиргоо':'Settings','Профайл':'Profile','Хайх…':'Search…','Бүгд':'All',
+'Гүйлгээ нэмэх':'Add transaction','Гүйлгээ засах':'Edit transaction','Хаах':'Close','Дүн ₮':'Amount ₮','Ангилал':'Category','Огноо':'Date','Тайлбар':'Note',
+'ж: өдрийн хоол':'e.g. lunch','Нэмэх':'Add','Хадгалах':'Save','Засах':'Edit','Устгах':'Delete','Буцаах':'Undo','Устгалаа':'Deleted','Хадгаллаа':'Saved',
+'Өнөөдөр':'Today','Өчигдөр':'Yesterday','Хайлтад тохирох гүйлгээ алга.':'No matching transactions.',
+'Энэ сард гүйлгээ алга.':'No transactions this month.','Доорх':'Tap the','товчоор эхний гүйлгээгээ нэмээрэй.':'button below to add your first one.',
+'Хоол хүнс':'Food','Унаа':'Transport','Байр, түрээс':'Rent & housing','Утас, интернэт':'Phone & internet','Сургалт':'Education','Хувцас':'Clothes',
+'Эрүүл мэнд':'Health','Зугаа цэнгэл':'Entertainment','Гэр ахуй':'Household','Цалин':'Salary','Тэтгэлэг':'Scholarship','Цагийн ажил':'Part-time job',
+'Онлайн ажил':'Online work','Бэлэг':'Gift','Бусад орлого':'Other income',
+'Төсөв тавих':'Set a budget','Сарын хязгаар ₮':'Monthly limit ₮','Төсвөөс үлдсэн':'Left in budget','Төсөв тавиагүй байна':'No budget yet',
+'Ангилал бүрт сарын хязгаар тавибал хэтрэхээс өмнө анхааруулна.':'Set a monthly limit per category and get warned before you go over.',
+'80%-д хүрэхэд шар, хэтэрвэл улаан анхааруулга гарна. Төсөв сар бүр давтагдана.':'Yellow warning at 80%, red when over. Budgets repeat every month.',
+'хэтэрсэн':'over','үлдсэн':'left','Орлогоосоо хэмнэсэн':'Saved from income','Орлогоосоо илүү зарцуулсан':'Spent more than income',
+'Өдрийн дундаж':'Daily average','Хамгийн их':'Biggest','Хуримтлалд':'To savings','Зарлага ангиллаар':'Expenses by category','Сүүлийн 6 сар':'Last 6 months',
+'Энэ сард зарлага бүртгэгдээгүй.':'No expenses this month.','Хуримтлалын зорилго алга':'No savings goals yet',
+'Жишээ нь “Зуны аялал 800,000₮” гэж үүсгээд сар бүр нэмээрэй.':'For example, create “Summer trip 800,000₮” and add to it every month.',
+'Шинэ хуримтлал':'New savings goal','Зорилгын нэр':'Goal name','ж: Шинэ утас':'e.g. New phone','Зорилтот дүн ₮':'Target ₮','Хугацаа':'Deadline','Үүсгэх':'Create',
+'+ Нэмэх':'+ Add','− Авах':'− Take out','гүйлгээнд бүртгэх':'record as transaction','Хугацаагүй':'No deadline','хүртэл':'until',
+'Авсан зүйлсийн нийт үнэ':'Total for bought items','Юу авах вэ? бичээд Enter':'What to buy? Type and press Enter','Авсан':'Bought',
+'Жагсаалт хоосон. Дээр юу авахаа бичээрэй.':'The list is empty. Type what to buy above.','Авсан зүйлсийг зарлагад бүртгэх':'Record bought items as expenses',
+'Үнэ ₮':'Price ₮','Төрөл':'Type',
+'Энэ сарын тогтмол төлбөр':'Bills this month','Төлсөн':'Paid','Үлдсэн':'Left','Тогтмол төлбөр алга':'No bills yet',
+'Түрээс, цахилгаан, утас, интернэт, зээлийн төлбөр зэргээ нэмбэл төлөх өдөр нь ойртоход сануулна.':'Add rent, electricity, phone, internet or loan payments and get reminded when they are due.',
+'Тогтмол төлбөр нэмэх':'Add a bill','Нэр':'Name','ж: Байрны түрээс':'e.g. Apartment rent','Сар бүрийн хэдний өдөр':'Day of month',
+'Төлөх өдөр нь 3 хоногийн дотор ирэхэд дээд талд анхааруулга гарна. "Төлсөн" дарахад зарлагад өөрөө бүртгэгдэнэ.':'You get a warning when a bill is due within 3 days. Tapping "Paid" records it as an expense.',
+'📅 Календарьт нэмэх':'📅 Add to Calendar','Өнөөдөр төлөх':'Due today','✓ Төлсөн':'✓ Paid',
+'Надад өгөх ёстой':'Owed to me','Би өгөх ёстой':'I owe','Өр, зээл алга':'No debts',
+'Хэнд хэдийг зээлдүүлсэн, хэнээс зээлснээ бичвэл мартахгүй.':'Write down who you lent to and who you borrowed from so you never forget.',
+'Өр, зээл нэмэх':'Add a debt','Би зээлдүүлсэн':'I lent','Би зээлсэн':'I borrowed','Хэн':'Who','ж: Бат ах':'e.g. Bat','Буцаах хугацаа':'Due date','заавал биш':'optional',
+'Төлсөн дүн ₮':'Amount paid ₮','Төлөлт нэмэх':'Add payment','Бүгдийг':'All of it','✓ Барагдсан':'✓ Settled',
+'🔒 Аппын түгжээ':'🔒 App lock','Код тавих':'Set PIN','Код солих':'Change PIN','Кодыг арилгах':'Remove PIN','Face ID асаах':'Turn on Face ID','Face ID унтраах':'Turn off Face ID',
+'Шинэ код (4 оронтой)':'New PIN (4 digits)','Дахин бичих':'Repeat','Код хадгалах':'Save PIN','Код тавиагүй байна.':'No PIN set.','Код тавьсан ✓':'PIN set ✓','· Face ID асаалттай ✓':'· Face ID on ✓',
+'Код тавьсны дараа аппыг нээх бүрт, мөн 1 минутаас удаан өөр апп руу шилжээд буцаж ороход код асууна. Face ID нь утсанд суулгасан апп дээр л ажиллана.':'With a PIN, the app asks for it every time you open it and after you leave it for over a minute. Face ID works only in the installed app.',
+'🎨 Арын зураг':'🎨 Background','Арын зураг солих':'Change background','Арын зураг':'Background','Утаснаасаа зураг сонгох':'Choose a photo',
+'Энгийн':'Plain','Лаванда толгод':'Lavender hills','Далайн давалгаа':'Ocean waves','Бөмбөлөг':'Bubbles','Нар жаргах':'Sunset','Цэцэг':'Flowers','Одот тэнгэр':'Starry sky','Миний зураг':'My photo',
+'Кодоо оруулна уу':'Enter your PIN','Кодоо мартсан':'Forgot PIN','Код буруу байна':'Wrong PIN',
+'Бүртгэлээрээ нэвтэрнэ үү':'Sign in to your account','Гэр бүлээ сонгоно уу':'Choose your family','Нэвтрэх':'Sign in','Бүртгүүлэх':'Sign up','Имэйл':'Email','Нууц үг':'Password',
+'6-аас дээш тэмдэгт':'6+ characters','Нууц үгээ мартсан':'Forgot password','Шинэ гэр бүл үүсгэх':'Create a new family','Гэр бүлийн нэр':'Family name','ж: Манай гэр':'e.g. Our home',
+'эсвэл':'or','Урилгын кодоор нэгдэх':'Join with an invite code','Урилгын код':'Invite code','Нэгдэх':'Join','Гарах':'Sign out','Түр хүлээнэ үү…':'Please wait…',
+'👨‍👩‍👧 Гэр бүл ба бүртгэл':'👨‍👩‍👧 Family & account','Доорх кодыг гэр бүлийнхэндээ өгвөл тэд апп-даа бүртгүүлээд нэгдэнэ.':'Give this code to your family so they can sign up and join.',
+'Кодыг хуулах':'Copy code','Гишүүд':'Members','Гэр бүл:':'Family:',
+'📷 Зураг солих':'📷 Change photo','Утасны дугаар':'Phone number','Төрсөн өдөр':'Birthday','ж: Нарангэрэл':'e.g. Narangerel','ж: 99112233':'e.g. 99112233','🌐 Хэл':'🌐 Language',
+'🔒 Код, Face ID тохируулах':'🔒 PIN & Face ID','Хувийн мэдээлэл, хэл, гарах':'Personal info, language, sign out','Профайл хадгалагдлаа':'Profile saved',
+'✓ Энэ утсанд хадгалагдана — интернэтгүй ч ажиллана':'✓ Saved on this phone — works offline','✓ Гэр бүлийн санд хадгалагдана — бүх гишүүнд харагдана':'✓ Saved to your family — everyone sees it',
+'✓ Интернэтгүй — холбогдмогц гэр бүлтэйгээ синк хийнэ':'✓ Offline — will sync with your family when connected',
+'✓ Таны бүртгэлд хадгалагдана — утас, компьютерээс адилхан харагдана':'✓ Saved to your account — same on phone and computer',
+'✓ Энэ утсанд хадгалагдана — интернэтгүй ч ажиллана':'Saving in this browser','Хадгалах санг холбож байна…':'Connecting storage…',
+'Зарлагад бүртгэвэл сарын үлдэгдэл:':'Balance after recording:','Бүгдийг авбал сарын үлдэгдэл:':'Balance if you buy all:',
+'Төлсөн':'Paid','Шүүлтүүр':'Filter','Хэл':'Language','Сар':'Month','Нэвтрэх эсвэл бүртгүүлэх':'Sign in or sign up',
+'Орлого нэмэгдлээ':'Income added','Зарлага нэмэгдлээ':'Expense added','Тогтмол төлбөр нэмэгдлээ':'Bill added','Нэмэгдлээ':'Added','Хуримтлал үүслээ':'Goal created',
+'Код хадгалагдлаа':'PIN saved','Код арилгалаа':'PIN removed','Face ID асаалаа':'Face ID on','Арын зураг солигдлоо':'Background changed',
+'Интернэт холболтоо шалгана уу':'Check your internet connection','Имэйл эсвэл нууц үг буруу байна':'Wrong email or password','Нэрээ бичнэ үү':'Enter your name'
+};
+const ENRX=[
+ [/^Сайн байна уу, (.+)$/,'Hello, $1'],[/(\d+) хоногийн дараа төлөх/g,'due in $1 days'],[/(\d+) хоногийн дараа/g,'in $1 days'],[/(\d+) хоног хэтэрсэн/g,'$1 days overdue'],
+ [/сар бүрийн (\d+)-нд/g,'monthly on day $1'],[/(\d+)-р сарын (\d+)/g,(m,a,b)=>MEN[a-1]+' '+b],[/^(\d+)-р$/,(m,a)=>MEN[a-1]],
+ [/Авсан (\d+) · Авах (\d+) зүйл/g,'Bought $1 · To buy $2'],[/Сард (.+?) хуримтлуулах хэрэгтэй/g,'Save $1 per month'],[/Хугацаа дууссан/g,'Deadline passed'],
+ [/(.+?) хүртэл$/,'until $1'],[/(.+)-аас$/,'of $1'],[/төсвийн (\d+)% зарцуулсан, (.+) үлдлээ/g,'$1% of budget used, $2 left'],[/төсөв (.+)-ээр хэтэрлээ/g,'over budget by $1'],
+ [/Зарлага орлогоосоо (.+)-ээр их байна/g,'Expenses exceed income by $1'],[/хугацаа хэтэрсэн/g,'overdue'],[/зээл буцааж авах/g,'collect loan'],[/зээл төлөх/g,'repay loan'],
+ [/өнөөдөр төлөх/g,'due today'],[/Хугацаа хэтэрсэн/g,'Overdue'],[/(\d+) зүйлийг зарлагад бүртгэлээ/g,'$1 items recorded as expenses'],[/ — зарлагад бүртгэлээ/g,' — recorded'],
+ [/төлөлт нэмэгдлээ/g,'payment added'],[/хуримтлуулав/g,'saved'],[/гаргаж авав/g,'taken out'],[/төсөв хадгалагдлаа/g,'budget saved'],[/Хуримтлал: /g,'Savings: '],
+ [/Гэр бүл: /g,'Family: '],[/Код: /g,'Code: '],[/Код хуулагдлаа: /g,'Code copied: '],[/гэр бүлд нэгдлээ/g,'— joined the family'],[/хоногт өдөрт (.+) зарцуулж болно/g,'days: you can spend $1 a day'],
+ [/өдөрт (.+) зарцуулж болно/g,'you can spend $1 a day']
+];
+const MEN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const KEYS=Object.keys(EN).sort((a,b)=>b.length-a.length).map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+const PHR=new RegExp('(?<![А-Яа-яӨөҮүЁё])('+KEYS.join('|')+')(?![А-Яа-яӨөҮүЁё])','g');
+let LANG='mn';try{LANG=localStorage.getItem('mini-sanhuu-lang')||'mn'}catch(e){}
+const ORIG=new WeakMap(),DONE=new WeakMap();
+function trStr(s){if(!/[А-Яа-яӨөҮүЁё]/.test(s))return s;const t=s.trim();if(EN[t])return s.replace(t,EN[t]);
+ let o=s;for(const [r,v] of ENRX)o=o.replace(r,v);return o.replace(PHR,m=>EN[m]||m)}
+function trNode(n){if(n.nodeType===3){if(DONE.get(n)!==n.nodeValue)ORIG.set(n,n.nodeValue);const src=ORIG.get(n);const v=LANG==='en'?trStr(src):src;if(n.nodeValue!==v)n.nodeValue=v;DONE.set(n,n.nodeValue);return}
+ if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.tagName==='svg')return;
+ for(const at of ['placeholder','aria-label','title']){if(!n.hasAttribute(at))continue;const k='data-mn-'+at;if(!n.hasAttribute(k)||n.getAttribute(at)!==n.getAttribute('data-tr-'+at)){n.setAttribute(k,n.getAttribute(at))}
+  const v=LANG==='en'?trStr(n.getAttribute(k)):n.getAttribute(k);n.setAttribute(at,v);n.setAttribute('data-tr-'+at,v)}
+ for(const c of n.childNodes)trNode(c)}
+let trBusy=false;const mo=new MutationObserver(ms=>{if(trBusy)return;trBusy=true;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trNode)}trBusy=false});
+function setLang(l){LANG=l;try{localStorage.setItem('mini-sanhuu-lang',l)}catch(e){}document.documentElement.lang=l;
+ document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));trBusy=true;trNode(document.body);trBusy=false}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(LANG);mo.observe(document.body,{childList:true,subtree:true,characterData:true});
 
 }
 

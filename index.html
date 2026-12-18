@@ -109,7 +109,7 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
 .seg button{background:transparent;color:var(--mut);min-height:42px;border-radius:11px}
 .seg button.on[data-k=out]{background:var(--out);color:#fff}
 .seg button.on[data-k=in]{background:var(--in);color:#fff}
-.seg button.on[data-d]{background:var(--pr);color:#fff}
+.seg button.on[data-d],.seg button.on[data-m]{background:var(--pr);color:#fff}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .tools{display:flex;gap:8px;margin-bottom:12px}
 .tools input{flex:1;background:var(--card)}
@@ -194,6 +194,13 @@ form label{font-size:13px;font-weight:700;color:var(--mut);display:grid;gap:6px}
 </section>
 
 <section data-p="tohirgoo">
+ <div class="card" id="acct" hidden><h2>👨‍👩‍👧 Гэр бүл ба бүртгэл</h2>
+  <p style="margin:0" id="acctMe"></p>
+  <p class="note" style="margin:6px 0 12px">Доорх кодыг гэр бүлийнхэндээ өгвөл тэд апп-даа бүртгүүлээд нэгдэнэ.</p>
+  <div class="code" id="famCode"></div>
+  <div class="row2"><button type="button" id="copyCode">Кодыг хуулах</button><button type="button" class="ghost" id="signOut">Гарах</button></div>
+  <p class="nsub" style="margin-top:14px">Гишүүд</p><div id="famMembers"></div>
+ </div>
  <div class="card"><h2>🔒 Аппын түгжээ</h2>
   <p id="lockState" style="margin:0 0 12px"></p>
   <div id="pinSet" hidden>
@@ -388,8 +395,51 @@ nav a.on{color:var(--pr)}
  <div class="kpad" id="kp"></div>
  <button type="button" id="lockForgot">Кодоо мартсан</button>
 </div>
+<style>
+#auth{position:fixed;inset:0;z-index:45;background:var(--grad);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto}
+#auth.on{display:flex}
+#auth>*{position:relative;z-index:1;width:100%;max-width:400px}
+#auth .logo{width:72px;height:72px;margin:0 auto 10px}
+#auth h2{color:#fff;text-align:center;font-size:22px;margin-bottom:4px}
+#auth .sub2{color:#fff;opacity:.85;text-align:center;margin:0 0 18px;font-size:15px}
+.acard{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 20px 50px rgb(40 10 110/.3)}
+.acard form{gap:12px}
+.amsg{min-height:20px;font-size:14px;font-weight:600;color:var(--out);margin:10px 0 0;text-align:center}
+.amsg.ok{color:var(--in)}
+.alink{background:none;color:var(--pr);font-weight:700;font-size:14px;min-height:36px;padding:4px;width:100%}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:14px 0}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.code{font-size:26px;font-weight:800;letter-spacing:.12em;color:var(--pr);text-align:center;background:var(--prs);border-radius:14px;padding:12px}
+</style>
+<div id="auth" role="dialog" aria-modal="true" aria-labelledby="authT">
+ <div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lgC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a4cff"/><stop offset=".55" stop-color="#b45cf6"/><stop offset="1" stop-color="#ff8fb1"/></linearGradient></defs><clipPath id="clgC"><rect width="100" height="100" rx="24"/></clipPath><g clip-path="url(#clgC)"><rect width="100" height="100" fill="url(#lgC)"/><circle cx="86" cy="6" r="38" fill="#fff" opacity=".13"/></g><path d="M50 21 L79 45 V76 H21 V45 Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/><text x="50" y="71" text-anchor="middle" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="30" fill="#8a4ff3">₮</text></svg></div>
+ <h2 id="authT">Манай гэр бүлийн Санхүү</h2>
+ <p class="sub2" id="authSub">Бүртгэлээрээ нэвтэрнэ үү</p>
+ <div class="acard" id="paneLogin">
+  <div class="seg" role="group" aria-label="Нэвтрэх эсвэл бүртгүүлэх" style="margin-bottom:14px"><button type="button" data-m="in" class="on">Нэвтрэх</button><button type="button" data-m="up">Бүртгүүлэх</button></div>
+  <form id="authForm">
+   <label id="nameL" hidden>Нэр<input id="aName" type="text" maxlength="30" placeholder="ж: Нарангэрэл" autocomplete="name"></label>
+   <label>Имэйл<input id="aEmail" type="email" autocomplete="email" placeholder="name@gmail.com" required></label>
+   <label>Нууц үг<input id="aPass" type="password" autocomplete="current-password" minlength="6" placeholder="6-аас дээш тэмдэгт" required></label>
+   <button type="submit" id="aBtn">Нэвтрэх</button>
+  </form>
+  <button type="button" class="alink" id="aForgot">Нууц үгээ мартсан</button>
+  <p class="amsg" id="aMsg"></p>
+ </div>
+ <div class="acard" id="paneFam" hidden>
+  <h2 style="color:var(--ink);font-size:18px;text-align:start;margin-bottom:10px">Шинэ гэр бүл үүсгэх</h2>
+  <form id="famNew"><label>Гэр бүлийн нэр<input id="fName" type="text" maxlength="30" placeholder="ж: Манай гэр" required></label><button type="submit">Үүсгэх</button></form>
+  <div class="or">эсвэл</div>
+  <h2 style="color:var(--ink);font-size:18px;text-align:start;margin-bottom:10px">Урилгын кодоор нэгдэх</h2>
+  <form id="famJoin"><label>Урилгын код<input id="fCode" type="text" maxlength="9" placeholder="ж: K7Q2M9XP" autocomplete="off" style="text-transform:uppercase;letter-spacing:.1em;font-weight:700" required></label><button type="submit" class="ghost">Нэгдэх</button></form>
+  <p class="amsg" id="fMsg"></p>
+  <button type="button" class="alink" id="fOut">Гарах</button>
+ </div>
+</div>
 <div id="toast" role="status"><span id="toastT"></span><button type="button" class="sm" id="undo">Буцаах</button></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 window.IS_PWA=true;
 {
@@ -413,7 +463,7 @@ const all=k=>[...items.values()].filter(x=>x.k===k);
 
 function loadLocal(){try{const a=JSON.parse(localStorage.getItem(LK)||'[]');items=new Map(a.map(x=>[x.id,x]))}catch(e){}}
 function saveLocal(){if(mode!=='local')return;try{localStorage.setItem(LK,JSON.stringify([...items.values()]))}catch(e){}}
-function put(x){items.set(x.id,x);render();if(col)col.doc(x.id).set(x).catch(err);else saveLocal()}
+function put(x){if(window.myName&&x.k==='tx'&&!x.by)x={...x,by:window.myName};items.set(x.id,x);render();if(col)col.doc(x.id).set(x).catch(err);else saveLocal()}
 function del(id){const x=items.get(id);if(!x)return;items.delete(id);render();if(col)col.doc(id).delete().catch(err);else saveLocal();lastDel=[x];toast('Устгалаа',true)}
 function err(){$('status').textContent='Хадгалахад алдаа гарлаа. Дахин оролдоно уу.'}
 function toast(t,u){$('toastT').textContent=t;$('undo').hidden=!u;$('toast').classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>$('toast').classList.remove('on'),5000)}
@@ -533,7 +583,7 @@ function render(){
  const list=tx.filter(t=>(!fk||t.t===fk)&&(!q||(t.note+' '+t.cat).toLowerCase().includes(q))).sort((a,b)=>(b.date+b.ts).localeCompare(a.date+a.ts));
  let last='';
  $('txList').innerHTML=list.length?list.map(t=>{const h=t.date!==last?`<div class="date full">${esc(dlabel(t.date))}</div>`:'';last=t.date;
-  return h+`<div class="it"><div class="ic ${t.t}">${ini(t.cat)}</div><div><b>${esc(t.note||t.cat)}</b><div class="m">${esc(t.cat)}</div></div>
+  return h+`<div class="it"><div class="ic ${t.t}">${ini(t.cat)}</div><div><b>${esc(t.note||t.cat)}</b><div class="m">${esc(t.cat)}${t.by?' · '+esc(t.by):''}</div></div>
   <div class="a ${t.t}">${t.t==='in'?'+':'−'}${fm(t.amt)}</div>
   <div class="act"><button class="link" data-a="ed" data-id="${esc(t.id)}">Засах</button><button class="link" data-a="del" data-id="${esc(t.id)}">Устгах</button></div></div>`}).join('')
   :`<p class="empty">${q||fk?'Хайлтад тохирох гүйлгээ алга.':'Энэ сард гүйлгээ алга.<br>Доорх <b>+</b> товчоор эхний гүйлгээгээ нэмээрэй.'}</p>`;
@@ -587,7 +637,7 @@ function render(){
 }
 
 loadLocal();render();
-(async()=>{
+if(!window.IS_PWA)(async()=>{
  const t=setTimeout(()=>{if(mode==='local')$('status').textContent='✓ Энэ утсанд хадгалагдана — интернэтгүй ч ажиллана'},10000);
  try{
   const db=await window.claude?.use?.('db'),u=await window.claude?.use?.('user');
@@ -731,6 +781,63 @@ let forgot=0;$('lockForgot').onclick=()=>{if(++forgot<2){$('lockMsg').textConten
 document.addEventListener('visibilitychange',()=>{if(document.hidden)hiddenAt=Date.now();else if(lk.h&&hiddenAt&&Date.now()-hiddenAt>60000)showLock()});
 lockUi();showLock();
 setTimeout(()=>$('splash').classList.add('out'),matchMedia('(prefers-reduced-motion:reduce)').matches?0:1100);
+
+
+
+// ---------- Firebase: нэвтрэлт ба гэр бүл (зөвхөн утасны апп) ----------
+if(window.IS_PWA){
+ const FB={apiKey:"AIzaSyBxc-GclNIqfaCnqCN63ccWHKOgqxxqg-4",authDomain:"sanhuu-be91c.firebaseapp.com",projectId:"sanhuu-be91c",
+  storageBucket:"sanhuu-be91c.firebasestorage.app",messagingSenderId:"961266054069",appId:"1:961266054069:web:6032ad172449b8270d1ffc"};
+ const ERR={'auth/invalid-email':'Имэйл хаяг буруу байна','auth/email-already-in-use':'Энэ имэйлээр аль хэдийн бүртгүүлсэн байна. "Нэвтрэх" дээр дарна уу',
+  'auth/weak-password':'Нууц үг хамгийн багадаа 6 тэмдэгт байна','auth/invalid-credential':'Имэйл эсвэл нууц үг буруу байна','auth/wrong-password':'Нууц үг буруу байна',
+  'auth/user-not-found':'Ийм имэйлтэй бүртгэл алга','auth/network-request-failed':'Интернэт холболтоо шалгана уу','auth/too-many-requests':'Олон удаа оролдлоо. Түр хүлээгээд дахин оролдоно уу',
+  'permission-denied':'Зөвшөөрөлгүй байна','unavailable':'Интернэт холболтоо шалгана уу'};
+ const em=e=>ERR[e&&e.code]||('Алдаа гарлаа'+(e&&e.code?' ('+e.code+')':''));
+ const localSnap=new Map(items);let unsub=null,unsubFam=null,me=null,famId=null,mode2='in';
+ const showPane=p=>{$('auth').classList.add('on');$('paneLogin').hidden=p!=='login';$('paneFam').hidden=p!=='fam';
+  $('authSub').textContent=p==='login'?'Бүртгэлээрээ нэвтэрнэ үү':'Гэр бүлээ сонгоно уу'};
+ if(!window.firebase){showPane('login');$('aMsg').textContent='Анх удаа нээхдээ интернэтэд холбогдсон байх хэрэгтэй';}
+ else{
+  firebase.initializeApp(FB);const auth=firebase.auth(),fs=firebase.firestore();
+  try{fs.settings({ignoreUndefinedProperties:true,merge:true})}catch(e){}
+  try{fs.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode2=b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));
+   $('nameL').hidden=mode2!=='up';$('aBtn').textContent=mode2==='up'?'Бүртгүүлэх':'Нэвтрэх';$('aPass').autocomplete=mode2==='up'?'new-password':'current-password';$('aMsg').textContent=''});
+  $('authForm').onsubmit=async e=>{e.preventDefault();const m=$('aMsg');m.className='amsg';m.textContent='Түр хүлээнэ үү…';$('aBtn').disabled=true;
+   try{const email=$('aEmail').value.trim(),pw=$('aPass').value;
+    if(mode2==='up'){const nm=$('aName').value.trim();if(!nm){m.textContent='Нэрээ бичнэ үү';return}
+     const c=await auth.createUserWithEmailAndPassword(email,pw);await c.user.updateProfile({displayName:nm});await fs.doc('users/'+c.user.uid).set({name:nm,email},{merge:true});start(c.user)}
+    else await auth.signInWithEmailAndPassword(email,pw);
+    $('aPass').value=''}catch(err){m.textContent=em(err)}finally{$('aBtn').disabled=false}};
+  $('aForgot').onclick=async()=>{const m=$('aMsg'),email=$('aEmail').value.trim();if(!email){m.className='amsg';m.textContent='Эхлээд имэйлээ бичнэ үү';$('aEmail').focus();return}
+   try{await auth.sendPasswordResetEmail(email);m.className='amsg ok';m.textContent='Нууц үг сэргээх линкийг имэйл рүү тань илгээлээ'}catch(err){m.className='amsg';m.textContent=em(err)}};
+  const newCode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';const r=crypto.getRandomValues(new Uint8Array(8));r.forEach(x=>c+=A[x%A.length]);return c};
+  $('famNew').onsubmit=async e=>{e.preventDefault();const m=$('fMsg');m.textContent='Түр хүлээнэ үү…';
+   try{const code=newCode(),nm=$('fName').value.trim()||'Манай гэр';
+    await fs.doc('families/'+code).set({name:nm,members:[me.uid],names:{[me.uid]:window.myName},created:Date.now()});
+    await fs.doc('users/'+me.uid).set({family:code},{merge:true});
+    const b=fs.batch();let n=0;localSnap.forEach(x=>{if(n<450){b.set(fs.doc('families/'+code+'/items/'+x.id),x);n++}});if(n)await b.commit();
+    m.textContent='';joinFam(code);toast('Гэр бүл үүслээ! Кодоо гишүүддээ өгөөрэй')}catch(err){m.textContent=em(err)}};
+  $('famJoin').onsubmit=async e=>{e.preventDefault();const m=$('fMsg'),code=$('fCode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');m.textContent='Түр хүлээнэ үү…';
+   try{const ref=fs.doc('families/'+code),d=await ref.get();if(!d.exists){m.textContent='Ийм код олдсонгүй. Дахин шалгана уу';return}
+    await ref.update({members:firebase.firestore.FieldValue.arrayUnion(me.uid),['names.'+me.uid]:window.myName});
+    await fs.doc('users/'+me.uid).set({family:code},{merge:true});m.textContent='';joinFam(code);toast(d.data().name+' гэр бүлд нэгдлээ')}catch(err){m.textContent=em(err)}};
+  const out=async()=>{try{unsub&&unsub();unsubFam&&unsubFam()}catch(e){}col=null;items=new Map();render();await auth.signOut()};
+  $('fOut').onclick=out;$('signOut').onclick=out;
+  $('copyCode').onclick=async()=>{try{await navigator.clipboard.writeText(famId);toast('Код хуулагдлаа: '+famId)}catch(e){toast('Код: '+famId)}};
+  function joinFam(code){famId=code;$('auth').classList.remove('on');$('acct').hidden=false;$('famCode').textContent=code;
+   col=fs.collection('families/'+code+'/items');mode='db';
+   unsub=col.onSnapshot(s=>{items=new Map(s.docs.map(d=>{const v=d.data();const k=v.id||d.id;return [k,{...v,id:k}]}));render();
+    $('status').textContent=s.metadata.fromCache?'✓ Интернэтгүй — холбогдмогц гэр бүлтэйгээ синк хийнэ':'✓ Гэр бүлийн санд хадгалагдана — бүх гишүүнд харагдана'},
+    err=>{$('status').textContent='Мэдээлэл уншиж чадсангүй: '+em(err)});
+   unsubFam=fs.doc('families/'+code).onSnapshot(d=>{const v=d.data()||{};$('famMembers').innerHTML=Object.values(v.names||{}).map(n=>`<div class="it" style="grid-template-columns:44px minmax(0,1fr)"><div class="ic">${ini(n)}</div><b>${esc(n)}</b></div>`).join('');
+    $('acctMe').innerHTML=`<b>${esc(window.myName)}</b> · ${esc(me.email||'')}<br><span style="color:var(--mut)">Гэр бүл: ${esc(v.name||'')}</span>`},()=>{})}
+  async function start(u){me=u;let prof={};try{prof=(await fs.doc('users/'+u.uid).get()).data()||{}}catch(e){}
+   window.myName=u.displayName||prof.name||(u.email||'').split('@')[0];
+   if(prof.family)joinFam(prof.family);else showPane('fam')}
+  auth.onAuthStateChanged(u=>{if(u){if(!me||me.uid!==u.uid)start(u)}else{me=null;famId=null;$('acct').hidden=true;mode='local';col=null;showPane('login')}});
+ }
+}
 
 }
 

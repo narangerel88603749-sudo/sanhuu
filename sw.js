@@ -1,6 +1,6 @@
 // sw.js — аппыг интернэтгүй үед ажиллуулна
-const CACHE = 'sanhuu-v4';
-const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE = 'sanhuu-v5';
+const FILES = ['./', './index.html', './manifest.json', './icon-v2-192.png', './icon-v2-512.png', './apple-touch-icon-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
